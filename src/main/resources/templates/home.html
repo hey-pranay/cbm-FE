@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142b3a">
+
+    <title>Classic Business Model | Module Portal</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="wrap topbar-inner">
+
+        <a class="brand" th:href="@{/}" aria-label="Classic Business Model home">
+
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M5 25V17h5v8M13.5 25V11h5v14M22 25V5h5v20M4 27h24"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </span>
+
+            <span>
+                <strong>Classic Business Model</strong>
+                <small>BUSINESS MANAGEMENT SYSTEM</small>
+            </span>
+
+        </a>
+
+        <span class="nav-label">
+            <span class="nav-dot"></span>
+            Module portal
+            <span class="page-tag">PAGE 0</span>
+        </span>
+
+    </div>
+</header>
+
+<main class="wrap">
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-title">
+
+        <div class="hero-copy">
+
+            <div class="eyebrow">
+                <span></span>
+                ONE BUSINESS. FIVE MODULES.
+            </div>
+
+            <h1 id="hero-title">
+                Business operations,
+                <br>
+                <em>connected.</em>
+            </h1>
+
+            <p>
+                Access the teams and modules that manage our customers,
+                sales orders, products and employees from one central
+                workspace.
+            </p>
+
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+
+            <svg viewBox="0 0 380 200" fill="none">
+
+                <path d="M20 171H360M20 126H360M20 81H360M20 36H360"
+                      stroke="#fff"
+                      stroke-opacity=".13"
+                      stroke-dasharray="4 7"/>
+
+                <path d="M42 171v-46h43v46M105 171V96h43v75M168 171v-89h43v89M231 171V54h43v117M294 171V29h43v142"
+                      fill="#b8e3d8"
+                      fill-opacity=".15"
+                      stroke="#b8e3d8"
+                      stroke-opacity=".34"/>
+
+                <path d="m44 110 64-33 62 9 63-44 78-22"
+                      stroke="#91d9c7"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <g fill="#b9f0dc">
+                    <circle cx="44" cy="110" r="4"/>
+                    <circle cx="108" cy="77" r="4"/>
+                    <circle cx="170" cy="86" r="4"/>
+                    <circle cx="233" cy="42" r="4"/>
+                    <circle cx="311" cy="20" r="4"/>
+                </g>
+
+            </svg>
+
+            <span>SALES · PEOPLE · OPERATIONS</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- MODULE SECTION -->
+    <section class="modules" aria-labelledby="modules-title">
+
+        <div class="section-head">
+
+            <div>
+                <div class="section-kicker">YOUR WORKSPACE</div>
+
+                <h2 id="modules-title">Explore business modules</h2>
+
+                <p>Select a team member to open their assigned module.</p>
+            </div>
+
+            <span class="module-count">
+                05 <span>MODULES</span>
+            </span>
+
+        </div>
+
+
+        <div class="cards">
+
+            <!-- PRODUCTS -->
+            <a class="card"
+               data-module="products"
+               th:href="@{/products/list}">
+
+                <div class="portrait">
+                    <img th:src="@{/images/rutuja.webp}"
+                         alt="Rutuja Shinde">
+                    <span class="badge">01</span>
+                </div>
+
+                <div class="card-body">
+
+                    <span class="category">PRODUCT CATALOG</span>
+
+                    <h3>Rutuja Shinde</h3>
+
+                    <p class="module-name">Products</p>
+
+                    <p class="description">
+                        Manage product records, details and inventory.
+                    </p>
+
+                    <span class="open-link">
+                        Open module
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </div>
+            </a>
+
+
+            <!-- EMPLOYEES -->
+            <a class="card"
+               data-module="employees"
+               th:href="@{/employees/list}">
+
+                <div class="portrait">
+                    <img th:src="@{/images/ajay.webp}"
+                         alt="Ajay Parbhane">
+                    <span class="badge">02</span>
+                </div>
+
+                <div class="card-body">
+
+                    <span class="category">PEOPLE</span>
+
+                    <h3>Ajay Parbhane</h3>
+
+                    <p class="module-name">Employees</p>
+
+                    <p class="description">
+                        Access employee records and office information.
+                    </p>
+
+                    <span class="open-link">
+                        Open module
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </div>
+            </a>
+
+
+            <!-- CUSTOMERS -->
+            <a class="card"
+               data-module="customers"
+               th:href="@{/customers/list}">
+
+                <div class="portrait">
+                    <img th:src="@{/images/durvesh.webp}"
+                         alt="Durvesh Pawa">
+                    <span class="badge">03</span>
+                </div>
+
+                <div class="card-body">
+
+                    <span class="category">CUSTOMER RELATIONS</span>
+
+                    <h3>Durvesh Pawa</h3>
+
+                    <p class="module-name">Customers</p>
+
+                    <p class="description">
+                        Manage customers and view their payment history.
+                    </p>
+
+                    <span class="open-link">
+                        Open module
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </div>
+            </a>
+
+
+            <!-- PRODUCT LINES -->
+            <a class="card"
+               data-module="productlines"
+               th:href="@{/product-lines/list}">
+
+                <div class="portrait">
+                    <img th:src="@{/images/pranay.webp}"
+                         alt="Pranay Bhatkar">
+                    <span class="badge">04</span>
+                </div>
+
+                <div class="card-body">
+
+                    <span class="category">CLASSIFICATION</span>
+
+                    <h3>Pranay Bhatkar</h3>
+
+                    <p class="module-name">Product Lines</p>
+
+                    <p class="description">
+                        Explore product categories and their collections.
+                    </p>
+
+                    <span class="open-link">
+                        Open module
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </div>
+            </a>
+
+
+            <!-- ORDERS -->
+            <a class="card"
+               data-module="orders"
+               th:href="@{/orders/list}">
+
+                <div class="portrait">
+                    <img th:src="@{/images/parjanya.webp}"
+                         alt="Parjanya Mukherjee">
+                    <span class="badge">05</span>
+                </div>
+
+                <div class="card-body">
+
+                    <span class="category">SALES OPERATIONS</span>
+
+                    <h3>Parjanya Mukherjee</h3>
+
+                    <p class="module-name">Orders</p>
+
+                    <p class="description">
+                        View sales orders, order details and status.
+                    </p>
+
+                    <span class="open-link">
+                        Open module
+                        <span aria-hidden="true">↗</span>
+                    </span>
+
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="wrap footer">
+
+    <span>
+        <strong>CBM</strong>
+        &nbsp; / &nbsp;
+        Classic Business Model
+    </span>
+
+    <span>
+        Team project
+        <span class="footer-separator">·</span>
+        Integrated business operations
+    </span>
+
+</footer>
+
+</body>
+</html>
