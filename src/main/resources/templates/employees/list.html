@@ -1,11 +1,252 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Listing page</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Employees | Classic Business Model</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/employee.css}">
 </head>
+
 <body>
 
-<h1>Employees Module</h1>
+<header class="employee-topbar">
+
+    <div class="wrap">
+
+        <a th:href="@{/}" class="brand">
+            Classic Business Model
+        </a>
+
+        <span>Employee Management</span>
+
+    </div>
+
+</header>
+
+<main class="wrap">
+
+    <div class="breadcrumb">
+        <a th:href="@{/}">Home</a>
+        / Employees
+    </div>
+
+    <section class="page-header">
+
+        <div>
+            <span class="section-kicker">
+                PEOPLE & OPERATIONS
+            </span>
+
+            <h1>Employee Management</h1>
+
+            <p>View and manage employee information.</p>
+        </div>
+
+        <button class="btn-primary" disabled>
+            + Add Employee
+        </button>
+
+    </section>
+
+    <section class="table-card">
+
+        <div class="table-header">
+
+            <div>
+
+                <h2>All Employees</h2>
+
+                <span th:text="${totalEmployees + ' employees'}">
+                    0 employees
+                </span>
+
+            </div>
+
+<!--            //change-->
+            <form class="search-form"
+                  th:action="@{/employees/list}"
+                  method="get">
+
+                <input type="search"
+                       id="searchInput"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Search employees...">
+
+                <input type="hidden" name="page" value="0">
+
+                <button type="submit" class="btn-primary">
+                    Search
+                </button>
+
+                <a th:href="@{/employees/list}"
+                   class="page-btn">
+                    Clear
+                </a>
+
+            </form>
+
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table id="employeeTable">
+
+                <thead>
+                <tr>
+                    <th>Employee Name</th>
+                    <th>Email</th>
+                    <th>Job Title</th>
+                    <th>Office</th>
+                    <th>Reports To</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="employee : ${employees}"
+                    class="employee-row">
+
+                    <td class="employee-name"
+                        th:text="${employee.fullName()}">
+                    </td>
+
+                    <td th:text="${employee.email()}">
+                    </td>
+
+                    <td>
+                        <span class="job-badge"
+                              th:text="${employee.jobTitle()}">
+                        </span>
+                    </td>
+
+                    <td th:text="${employee.officeCity()
+                        + ', ' + employee.officeCountry()}">
+                    </td>
+
+                    <td th:text="${employee.managerName()}">
+                    </td>
+
+                    <td>
+                        <div class="actions">
+
+                            <button class="btn-view" disabled>
+                                View
+                            </button>
+
+                            <button class="btn-edit" disabled>
+                                Edit
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                <tr id="emptyRow"
+                    th:style="${#lists.isEmpty(employees)}
+                        ? '' : 'display:none'">
+
+                    <td colspan="6" class="empty-message">
+                        No employees found.
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-footer">
+
+            <!-- Record Count -->
+
+            <span id="recordCount"
+                  th:if="${!#lists.isEmpty(employees)}"
+                  th:text="${'Showing '
+              + (currentPage * pageSize + 1)
+              + '–'
+              + (currentPage * pageSize
+              + #lists.size(employees))
+              + ' of '
+              + totalEmployees
+              + ' employees'}">
+    </span>
+
+            <span th:if="${#lists.isEmpty(employees)}">
+        Showing 0 employees on this page
+    </span>
+
+            <!-- Pagination -->
+
+            <div class="pagination"
+                 th:if="${totalPages > 1}">
+
+                <!-- Previous -->
+
+                <a th:unless="${first}"
+                   class="page-btn"
+                   th:href="@{/employees/list(
+               page=${currentPage - 1},
+               keyword=${keyword})}">
+                    ‹ Previous
+                </a>
+
+                <span th:if="${first}"
+                      class="page-btn disabled">
+            ‹ Previous
+        </span>
+
+                <!-- Page Numbers -->
+
+                <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                   th:href="@{/employees/list(
+               page=${i},
+               keyword=${keyword})}"
+                   th:text="${i + 1}"
+                   class="page-btn"
+                   th:classappend="${i == currentPage ? 'active' : ''}">
+                </a>
+
+                <!-- Next -->
+
+                <a th:unless="${last}"
+                   class="page-btn"
+                   th:href="@{/employees/list(
+               page=${currentPage + 1},
+               keyword=${keyword})}">
+                    Next ›
+                </a>
+
+                <span th:if="${last}"
+                      class="page-btn disabled">
+            Next ›
+        </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Classic Business Model | Employee Management
+    </footer>
+
+</main>
+
+<!--//javaScript connected-->
+<script th:src="@{/js/employee.js}"></script>
+
 </body>
 </html>
