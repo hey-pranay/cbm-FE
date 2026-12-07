@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,23 +12,22 @@
 
 <h3 id="result">Waiting for connection...</h3>
 
-<script>
+<script th:inline="javascript">
+    // // Dynamically loads the backend URL from application properties via Thymeleaf.
+    const BASE_URL = [[${@environment.getProperty('backend.api.base-url')}]];
+
     async function testBackend() {
         const result = document.getElementById("result");
 
         try {
-            const response = await fetch(
-                "http://localhost:8080/api/test"
-            );
-
+            const response = await fetch(`${BASE_URL}/api/test`);
             const data = await response.text();
-
             result.innerText = data;
+
         } catch (error) {
             result.innerText = "Backend connection failed: " + error.message;
         }
     }
 </script>
-
 </body>
 </html>
