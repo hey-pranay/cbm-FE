@@ -1,11 +1,263 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Listing page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management | Classic Business Model</title>
+    <link rel="stylesheet" th:href="@{/css/customer.css}">
 </head>
+
 <body>
 
-<h1>Customers Module</h1>
+<header class="customer-topbar">
+    <div class="wrap">
+        <a class="brand" th:href="@{/}">
+            Classic Business Model
+        </a>
+        <span>Customer Management</span>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <nav class="breadcrumb">
+        <a th:href="@{/}">Home</a>
+        / Customer Management
+    </nav>
+
+    <section class="page-header">
+
+        <div>
+            <span class="section-kicker">CUSTOMER MODULE</span>
+
+            <h1>Customer Management</h1>
+
+            <p>
+                Manage customers, customer information and payment history.
+            </p>
+        </div>
+
+        <a class="btn-primary" th:href="@{/customers/add}">
+            + Add Customer
+        </a>
+
+    </section>
+
+    <div class="error-message"
+         th:if="${error != null}"
+         th:text="${error}">
+    </div>
+
+    <div class="success-message"
+         th:if="${success != null}"
+         th:text="${success}">
+    </div>
+
+    <section class="table-card">
+
+        <div class="table-header">
+
+            <div>
+                <h2>All Customers</h2>
+
+                <span th:text="${totalCustomers + ' customers'}">
+                    0 customers
+                </span>
+            </div>
+
+            <form class="search-form"
+                  th:action="@{/customers/list}"
+                  method="get">
+
+                <input type="search"
+                       id="searchInput"
+                       name="keyword"
+                       th:value="${keyword}"
+                       placeholder="Search by Customer name...">
+
+                <input type="text"
+                       class="filter-input"
+                       name="country"
+                       th:value="${country}"
+                       placeholder="Country">
+
+                <input type="text"
+                       class="filter-input"
+                       name="city"
+                       th:value="${city}"
+                       placeholder="City">
+
+                <input type="hidden"
+                       name="page"
+                       value="0">
+
+                <button type="submit" class="btn-primary">
+                    Search
+                </button>
+
+                <a th:href="@{/customers/list}"
+                   class="page-btn">
+                    Clear
+                </a>
+
+            </form>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table id="customerTable">
+
+                <thead>
+
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Customer Name</th>
+                    <th>Contact Person</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>Country</th>
+                    <th>Actions</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="customer, stat : ${customers}">
+
+                    <td th:text="${currentPage * pageSize + stat.count}">
+                    </td>
+
+                    <td class="customer-name"
+                        th:text="${customer.customerName()}">
+                    </td>
+
+                    <td th:text="${customer.contactFirstName() + ' ' + customer.contactLastName()}">
+                    </td>
+
+                    <td th:text="${customer.phone()}">
+                    </td>
+
+                    <td th:text="${customer.city()}">
+                    </td>
+
+                    <td>
+                        <span class="country-badge"
+                              th:text="${customer.country()}">
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="actions">
+
+                            <a class="btn-view"
+                               th:href="@{/customers/{id}/view(id=${customer.customerNumber()})}">
+                                View
+                            </a>
+
+                            <a class="btn-edit"
+                               th:href="@{/customers/{id}/edit(id=${customer.customerNumber()})}">
+                                Edit
+                            </a>
+
+                            <a class="btn-edit"
+                               th:href="@{/customers/{id}/payments(id=${customer.customerNumber()})}">
+                                Payment History
+                            </a>
+
+                        </div>
+                    </td>
+
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(customers)}">
+
+                    <td colspan="7" class="empty-message">
+                        No customers found.
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-footer">
+
+            <span id="recordCount"
+                  th:if="${!#lists.isEmpty(customers)}"
+                  th:text="${'Showing '
+                  + (currentPage * pageSize + 1)
+                  + ' - '
+                  + (currentPage * pageSize + #lists.size(customers))
+                  + ' of '
+                  + totalCustomers
+                  + ' customers'}">
+            </span>
+
+            <span th:if="${#lists.isEmpty(customers)}">
+                Showing 0 customers
+            </span>
+
+            <div class="pagination"
+                 th:if="${totalPages > 1}">
+
+                <a th:unless="${first}"
+                   class="page-btn"
+                   th:href="@{/customers/list(
+                   page=${currentPage - 1},
+                   keyword=${keyword},
+                   country=${country},
+                   city=${city})}">
+                    &lsaquo; Previous
+                </a>
+
+                <span th:if="${first}"
+                      class="page-btn disabled">
+                    &lsaquo; Previous
+                </span>
+
+                <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                   class="page-btn"
+                   th:classappend="${i == currentPage ? 'active' : ''}"
+                   th:text="${i + 1}"
+                   th:href="@{/customers/list(
+                   page=${i},
+                   keyword=${keyword},
+                   country=${country},
+                   city=${city})}">
+                </a>
+
+                <a th:unless="${last}"
+                   class="page-btn"
+                   th:href="@{/customers/list(
+                   page=${currentPage + 1},
+                   keyword=${keyword},
+                   country=${country},
+                   city=${city})}">
+                    Next &rsaquo;
+                </a>
+
+                <span th:if="${last}"
+                      class="page-btn disabled">
+                    Next &rsaquo;
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Classic Business Model | Customer Management
+    </footer>
+
+</main>
+
 </body>
 </html>
