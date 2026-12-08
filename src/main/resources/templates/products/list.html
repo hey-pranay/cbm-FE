@@ -1,106 +1,97 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Product Management</title>
+    <title>ClassicBusinessModel</title>
 
     <link rel="stylesheet"
           th:href="@{/css/products.css}">
+
+    <script th:src="@{/js/products.js}" defer></script>
 </head>
 
 <body>
 
 <header class="navbar">
-    <h3>CLASSICMODELS / BUSINESS MANAGER</h3>
-    <a th:href="@{/}">Back to Home</a>
+
+    <div class="brand">ClassicBusinessModel</div>
+
+    <a class="secondary-btn"
+       th:href="@{/product-lines}">
+        Back to Product Lines
+    </a>
+
 </header>
 
 <main class="container">
 
-    <p class="breadcrumb">Workspace / Products</p>
+    <h1>products</h1>
 
-    <h1>Product List</h1>
-
-    <p class="subtitle">
-        View and manage product information.
-    </p>
+    <p class="subtitle" id="selectedCategory"></p>
 
     <div class="toolbar">
 
-        <input type="text"
+        <input type="search"
                id="search"
-               placeholder="Search name or product code">
+               placeholder="Search products...">
 
-        <select id="category">
-            <option value="">All Categories</option>
-            <option value="Classic Cars">Classic Cars</option>
-            <option value="Vintage Cars">Vintage Cars</option>
-            <option value="Motorcycles">Motorcycles</option>
-            <option value="Trucks and Buses">Trucks and Buses</option>
-            <option value="Planes">Planes</option>
-            <option value="Ships">Ships</option>
-            <option value="Trains">Trains</option>
-        </select>
-
-        <button type="button"
-                class="add-btn"
-                onclick="openAdd()">
+        <button class="add-btn" onclick="openAdd()">
             + Add Product
         </button>
 
     </div>
 
+    <div id="message" role="status"></div>
+
     <div class="table-card">
-
-        <h3>Products</h3>
-
-        <p id="message" role="status"></p>
 
         <div class="table-wrapper">
 
             <table>
+
                 <thead>
                 <tr>
-                    <th>Sr. No.</th>
-                    <th>Product Code</th>
-                    <th>Product Name</th>
-                    <th>Category</th>
-                    <th>Buy Price</th>
+                    <th>productCode</th>
+                    <th>productName</th>
+                    <th>productLine</th>
+                    <th>buyPrice</th>
+                    <th>MSRP</th>
                     <th>Actions</th>
                 </tr>
                 </thead>
 
                 <tbody id="productTable">
+
                 <tr>
-                    <td colspan="6">
-                        Loading products...
-                    </td>
+                    <td colspan="6">Loading...</td>
                 </tr>
+
                 </tbody>
+
             </table>
 
         </div>
 
         <div class="pagination">
 
-            <span id="pageInfo"></span>
-
             <div class="page-buttons">
 
                 <button id="prevBtn"
-                        onclick="previousPage()"
-                        disabled>
+                        class="secondary-btn"
+                        onclick="previousPage()">
                     Previous
                 </button>
 
                 <span id="pageNumber">1</span>
 
                 <button id="nextBtn"
-                        onclick="nextPage()"
-                        disabled>
+                        class="secondary-btn"
+                        onclick="nextPage()">
                     Next
                 </button>
 
@@ -112,6 +103,7 @@
 
 </main>
 
+
 <!-- Add / Edit Product Popup -->
 
 <dialog id="productModal">
@@ -120,8 +112,8 @@
 
         <h2 id="modalTitle">Add Product</h2>
 
-        <button type="button"
-                class="close-btn"
+        <button class="close-btn"
+                type="button"
                 onclick="closeForm()">
             &times;
         </button>
@@ -132,86 +124,83 @@
 
         <div class="form-grid">
 
-            <label>
-                Product Code *
-                <input type="text"
-                       id="productCode"
+            <div>
+                <label for="productCode">productCode</label>
+
+                <input id="productCode"
                        maxlength="15"
                        required>
-            </label>
+            </div>
 
-            <label>
-                Product Name *
-                <input type="text"
-                       id="productName"
+            <div>
+                <label for="productName">productName</label>
+
+                <input id="productName"
                        maxlength="70"
                        required>
-            </label>
+            </div>
 
-            <label>
-                Category *
+            <div>
+                <label for="productLine">productLine</label>
 
-                <select id="productLine" required>
+                <input id="productLine"
+                       readonly
+                       required>
+            </div>
 
-                    <option value="">Select Category</option>
-                    <option value="Classic Cars">Classic Cars</option>
-                    <option value="Vintage Cars">Vintage Cars</option>
-                    <option value="Motorcycles">Motorcycles</option>
-                    <option value="Trucks and Buses">Trucks and Buses</option>
-                    <option value="Planes">Planes</option>
-                    <option value="Ships">Ships</option>
-                    <option value="Trains">Trains</option>
+            <div>
+                <label for="productScale">productScale</label>
 
-                </select>
-            </label>
-
-            <label>
-                Scale *
-                <input type="text"
-                       id="productScale"
+                <input id="productScale"
                        maxlength="10"
                        required>
-            </label>
+            </div>
 
-            <label>
-                Vendor *
-                <input type="text"
-                       id="productVendor"
+            <div>
+                <label for="productVendor">productVendor</label>
+
+                <input id="productVendor"
                        maxlength="50"
                        required>
-            </label>
+            </div>
 
-            <label>
-                Buy Price *
+            <div>
+                <label for="buyPrice">buyPrice</label>
+
                 <input type="number"
                        id="buyPrice"
+                       step="0.01"
                        min="0"
                        max="99999999.99"
-                       step="0.01"
                        required>
-            </label>
+            </div>
 
-            <label>
-                MSRP *
+            <div>
+                <label for="msrp">MSRP</label>
+
                 <input type="number"
                        id="msrp"
+                       step="0.01"
                        min="0"
                        max="99999999.99"
-                       step="0.01"
                        required>
-            </label>
+            </div>
 
-            <label class="full-width">
-                Description *
+            <div class="full-width">
+
+                <label for="productDescription">
+                    productDescription
+                </label>
 
                 <textarea id="productDescription"
                           rows="4"
                           required></textarea>
-            </label>
+
+            </div>
 
         </div>
 
-        <p id="formMessage" role="status"></p>
+        <div id="formMessage" role="alert"></div>
 
         <div class="modal-footer">
 
@@ -231,7 +220,8 @@
 
 </dialog>
 
-<!-- Product Details Popup -->
+
+<!-- View Product Popup -->
 
 <dialog id="detailsModal">
 
@@ -247,30 +237,23 @@
 
     </div>
 
-    <h3 id="detailName"></h3>
-
     <div id="detailsContent"
-         class="form-grid">
-    </div>
+         class="form-grid"></div>
 
     <div class="modal-footer">
 
-        <button type="button"
-                class="secondary-btn"
+        <button class="secondary-btn"
                 onclick="closeDetails()">
             Close
         </button>
 
-        <button type="button"
-                onclick="editFromDetails()">
+        <button onclick="editFromDetails()">
             Edit Product
         </button>
 
     </div>
 
 </dialog>
-
-<script th:src="@{/js/products.js}" defer></script>
 
 </body>
 </html>

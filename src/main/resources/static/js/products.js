@@ -1,154 +1,53 @@
 const API = "/products/api";
 
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category") || "";
+
 let currentPage = 0;
 let totalPages = 0;
-let editCode = null;
+let editingCode = null;
 let selectedProduct = null;
 
-const pageSize = 10;
+const table = document.getElementById("productTable");
+const searchInput = document.getElementById("search");
+const productModal = document.getElementById("productModal");
+const detailsModal = document.getElementById("detailsModal");
+const productForm = document.getElementById("productForm");
+const message = document.getElementById("message");
+const formMessage = document.getElementById("formMessage");
 
-const $ = id => document.getElementById(id);
-
-// API Request
+document.getElementById("selectedCategory").textContent =
+    category ? "productLine: " + category : "";
 
 async function request(url, options = {}) {
 
     const response = await fetch(url, options);
 
     if (!response.ok) {
-        throw new Error("Request failed: " + response.status);
+        throw new Error(
+            "Request failed. Status: " + response.status
+        );
     }
 
-    const text = await response.text();
+    if (response.status === 204) {
+        return null;
+    }
 
-    if (!text) return null;
+    const body = await response.text();
 
-    const contentType = response.headers.get("content-type") || "";
+    if (!body) {
+        return null;
+    }
+
+    const contentType =
+        response.headers.get("content-type") || "";
 
     return contentType.includes("json")
-        ? JSON.parse(text)
-        : text;
+        ? JSON.parse(body)
+        : body;
 }
 
-// Display table message
-
-function tableMessage(message) {
-
-    const tbody = $("productTable");
-
-    tbody.replaceChildren();
-
-    const row = tbody.insertRow();
-    const cell = row.insertCell();
-
-    cell.colSpan = 6;
-    cell.textContent = message;
-}
-
-// Load Products
-
-async function loadProducts() {
-
-    try {
-
-        $("message").textContent = "";
-
-        tableMessage("Loading products...");
-
-        const params = new URLSearchParams({
-            page: currentPage,
-            search: $("search").value.trim(),
-            category: $("category").value
-        });
-
-        const data = await request(
-            API + "?" + params.toString()
-        );
-
-        if (!data || !Array.isArray(data.content)) {
-            throw new Error("Unexpected product API response");
-        }
-
-        const products = data.content;
-        const page = data.page || data;
-
-        totalPages = page.totalPages || 0;
-
-        const tbody = $("productTable");
-
-        tbody.replaceChildren();
-
-        products.forEach((product, index) => {
-
-            const row = document.createElement("tr");
-
-            const values = [
-                currentPage * pageSize + index + 1,
-                product.productCode,
-                product.productName,
-                getCategory(product),
-                formatPrice(product.buyPrice)
-            ];
-
-            values.forEach(value => {
-
-                const cell = document.createElement("td");
-
-                cell.textContent = value ?? "";
-
-                row.appendChild(cell);
-            });
-
-            const actions = document.createElement("td");
-
-            const view = document.createElement("button");
-
-            view.textContent = "View";
-            view.className = "action-btn";
-
-            view.onclick = () =>
-                viewProduct(product.productCode);
-
-            const edit = document.createElement("button");
-
-            edit.textContent = "Edit";
-            edit.className = "action-btn";
-
-            edit.onclick = () =>
-                openEdit(product.productCode);
-
-            actions.append(view, edit);
-
-            row.appendChild(actions);
-
-            tbody.appendChild(row);
-        });
-
-        if (products.length === 0) {
-            tableMessage("No products found.");
-        }
-
-        updatePagination(
-            page.totalElements || 0,
-            products.length
-        );
-
-    } catch (error) {
-
-        tableMessage("Unable to load products.");
-
-        $("message").textContent = error.message;
-
-        $("prevBtn").disabled = true;
-        $("nextBtn").disabled = true;
-
-        console.error(error);
-    }
-}
-
-// Category
-
-function getCategory(product) {
+function getProductLine(product) {
 
     if (typeof product.productLine === "object") {
 
@@ -158,38 +57,151 @@ function getCategory(product) {
     return product.productLine || "";
 }
 
-// Format Price
+function getMSRP(product) {
+
+    return product.msrp ?? product.MSRP ?? "";
+}
 
 function formatPrice(value) {
 
-    return value == null
-        ? "-"
-        : Number(value).toFixed(2);
+    if (value === null || value === undefined || value === "") {
+        return "";
+    }
+
+    return Number(value).toFixed(2);
 }
 
-// Pagination
+async function loadProducts() {
 
-function updatePagination(total, count) {
+    try {
 
-    const start = count === 0
-        ? 0
-        : currentPage * pageSize + 1;
+        const query = new URLSearchParams({
 
-    const end = count === 0
-        ? 0
-        : currentPage * pageSize + count;
+            page: currentPage,
+            search: searchInput.value.trim(),
+            category: category
+        });
 
-    $("pageInfo").textContent =
-        `Showing ${start}-${end} of ${total} products`;
+        const data = await request(
+            API + "?" + query.toString()
+        );
 
-    $("pageNumber").textContent =
-        totalPages === 0
-            ? 0
-            : currentPage + 1;
+        if (!data || !Array.isArray(data.content)) {
+            throw new Error("Unexpected product API response.");
+        }
 
-    $("prevBtn").disabled = currentPage === 0;
+        const products = data.content;
+        const pagination = data.page || data;
 
-    $("nextBtn").disabled =
+        totalPages = pagination.totalPages || 0;
+
+        if (products.length === 0 && currentPage > 0) {
+
+            currentPage = Math.max(0, totalPages - 1);
+
+            await loadProducts();
+
+            return;
+        }
+
+        renderProducts(products);
+        updatePagination();
+
+    } catch (error) {
+
+        showTableMessage(error.message);
+
+        totalPages = 0;
+        updatePagination();
+    }
+}
+
+function renderProducts(products) {
+
+    table.replaceChildren();
+
+    if (products.length === 0) {
+
+        showTableMessage("No products found.");
+
+        return;
+    }
+
+    products.forEach(product => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+
+            product.productCode,
+            product.productName,
+            getProductLine(product),
+            formatPrice(product.buyPrice),
+            formatPrice(getMSRP(product))
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value ?? "";
+
+            row.appendChild(cell);
+        });
+
+        const actions = document.createElement("td");
+
+        actions.className = "actions";
+
+        const viewButton = document.createElement("button");
+
+        viewButton.textContent = "View";
+        viewButton.className = "action-btn view-btn";
+
+        viewButton.onclick = () =>
+            viewProduct(product.productCode);
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+        editButton.className = "action-btn edit-btn";
+
+        editButton.onclick = () =>
+            editProduct(product.productCode);
+
+        actions.appendChild(viewButton);
+        actions.appendChild(editButton);
+
+        row.appendChild(actions);
+
+        table.appendChild(row);
+
+    });
+}
+
+function showTableMessage(text) {
+
+    table.replaceChildren();
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 6;
+    cell.textContent = text;
+
+    row.appendChild(cell);
+    table.appendChild(row);
+}
+
+function updatePagination() {
+
+    document.getElementById("pageNumber").textContent =
+        currentPage + 1;
+
+    document.getElementById("prevBtn").disabled =
+        currentPage === 0;
+
+    document.getElementById("nextBtn").disabled =
         currentPage + 1 >= totalPages;
 }
 
@@ -213,35 +225,52 @@ function nextPage() {
     }
 }
 
-// Search and Category Filter
+let searchTimer;
 
-function applyFilters() {
+searchInput.addEventListener("input", () => {
 
-    currentPage = 0;
+    clearTimeout(searchTimer);
 
-    loadProducts();
-}
+    searchTimer = setTimeout(() => {
 
-// Add Product
+        currentPage = 0;
+
+        loadProducts();
+
+    }, 350);
+});
 
 function openAdd() {
 
-    editCode = null;
+    if (!category) {
 
-    $("productForm").reset();
+        window.location.href = "/product-lines";
 
-    $("productCode").readOnly = false;
+        return;
+    }
 
-    $("modalTitle").textContent = "Add Product";
+    editingCode = null;
 
-    $("formMessage").textContent = "";
+    productForm.reset();
 
-    $("productModal").showModal();
+    formMessage.textContent = "";
+
+    document.getElementById("modalTitle").textContent =
+        "Add Product";
+
+    document.getElementById("saveBtn").textContent =
+        "Save Product";
+
+    document.getElementById("productCode").readOnly =
+        false;
+
+    document.getElementById("productLine").value =
+        category;
+
+    productModal.showModal();
 }
 
-// Edit Product
-
-async function openEdit(code) {
+async function editProduct(code) {
 
     try {
 
@@ -249,225 +278,209 @@ async function openEdit(code) {
             API + "/" + encodeURIComponent(code)
         );
 
-        editCode = code;
-
-        $("modalTitle").textContent = "Edit Product";
-
-        $("formMessage").textContent = "";
-
-        $("productCode").value = product.productCode;
-
-        $("productCode").readOnly = true;
-
-        $("productName").value = product.productName;
-
-        $("productLine").value = getCategory(product);
-
-        $("productScale").value = product.productScale;
-
-        $("productVendor").value = product.productVendor;
-
-        $("buyPrice").value = product.buyPrice;
-
-        $("msrp").value = product.msrp ?? product.MSRP;
-
-        $("productDescription").value =
-            product.productDescription;
-
-        $("productModal").showModal();
+        openEditForm(product);
 
     } catch (error) {
 
-        $("message").textContent =
-            "Unable to fetch product information.";
-
-        console.error(error);
+        message.textContent = error.message;
     }
 }
 
-// Close Product Form
+function openEditForm(product) {
 
-function closeForm() {
+    editingCode = product.productCode;
 
-    $("productModal").close();
+    formMessage.textContent = "";
+
+    document.getElementById("modalTitle").textContent =
+        "Edit Product";
+
+    document.getElementById("saveBtn").textContent =
+        "Update Product";
+
+    document.getElementById("productCode").value =
+        product.productCode;
+
+    document.getElementById("productCode").readOnly =
+        true;
+
+    document.getElementById("productName").value =
+        product.productName;
+
+    document.getElementById("productLine").value =
+        getProductLine(product);
+
+    document.getElementById("productScale").value =
+        product.productScale;
+
+    document.getElementById("productVendor").value =
+        product.productVendor;
+
+    document.getElementById("buyPrice").value =
+        product.buyPrice;
+
+    document.getElementById("msrp").value =
+        getMSRP(product);
+
+    document.getElementById("productDescription").value =
+        product.productDescription;
+
+    productModal.showModal();
 }
-
-// Save Product
-
-$("productForm").addEventListener(
-    "submit",
-    async event => {
-
-        event.preventDefault();
-
-        const product = {
-
-            productCode: $("productCode").value.trim(),
-
-            productName: $("productName").value.trim(),
-
-            productLine: $("productLine").value,
-
-            productScale: $("productScale").value.trim(),
-
-            productVendor: $("productVendor").value.trim(),
-
-            productDescription:
-                $("productDescription").value.trim(),
-
-            buyPrice: Number($("buyPrice").value),
-
-            msrp: Number($("msrp").value)
-        };
-
-        const url = editCode
-            ? API + "/" + encodeURIComponent(editCode)
-            : API;
-
-        const method = editCode ? "PUT" : "POST";
-
-        $("saveBtn").disabled = true;
-
-        $("formMessage").textContent = "";
-
-        try {
-
-            await request(url, {
-
-                method: method,
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify(product)
-            });
-
-            closeForm();
-
-            await loadProducts();
-
-            $("message").textContent =
-                "Product saved successfully.";
-
-        } catch (error) {
-
-            $("formMessage").textContent =
-                "Unable to save product: " + error.message;
-
-            console.error(error);
-
-        } finally {
-
-            $("saveBtn").disabled = false;
-        }
-    }
-);
-
-// Product Details
 
 async function viewProduct(code) {
 
     try {
 
-        const product = await request(
+        selectedProduct = await request(
             API + "/" + encodeURIComponent(code)
         );
 
-        selectedProduct = code;
-
-        $("detailName").textContent = product.productName;
+        const product = selectedProduct;
 
         const fields = {
 
-            "Product Code": product.productCode,
-
-            "Product Name": product.productName,
-
-            "Category": getCategory(product),
-
-            "Scale": product.productScale,
-
-            "Vendor": product.productVendor,
-
-            "Buy Price": formatPrice(product.buyPrice),
-
-            "MSRP": formatPrice(product.msrp ?? product.MSRP),
-
-            "Description": product.productDescription
+            productCode: product.productCode,
+            productName: product.productName,
+            productLine: getProductLine(product),
+            productScale: product.productScale,
+            productVendor: product.productVendor,
+            buyPrice: formatPrice(product.buyPrice),
+            MSRP: formatPrice(getMSRP(product)),
+            productDescription: product.productDescription
         };
 
-        const content = $("detailsContent");
+        const content =
+            document.getElementById("detailsContent");
 
         content.replaceChildren();
 
-        Object.entries(fields).forEach(([label, value]) => {
+        Object.entries(fields).forEach(([key, value]) => {
 
             const field = document.createElement("div");
 
             field.className = "detail-field";
 
-            if (label === "Description") {
+            if (key === "productDescription") {
 
                 field.classList.add("full-width");
             }
 
-            const heading = document.createElement("small");
+            const label = document.createElement("label");
 
-            heading.textContent = label;
+            label.textContent = key;
 
-            const text = document.createElement("span");
+            const text = document.createElement("p");
 
             text.textContent = value ?? "";
 
-            field.append(heading, text);
+            field.appendChild(label);
+            field.appendChild(text);
 
             content.appendChild(field);
         });
 
-        $("detailsModal").showModal();
+        detailsModal.showModal();
 
     } catch (error) {
 
-        $("message").textContent =
-            "Unable to load product details.";
-
-        console.error(error);
+        message.textContent = error.message;
     }
-}
-
-function closeDetails() {
-
-    $("detailsModal").close();
 }
 
 function editFromDetails() {
 
-    closeDetails();
+    if (!selectedProduct) {
+        return;
+    }
 
-    openEdit(selectedProduct);
+    detailsModal.close();
+
+    openEditForm(selectedProduct);
 }
 
-// Filter Events
+function closeForm() {
 
-$("category").addEventListener(
-    "change",
-    applyFilters
-);
+    productModal.close();
+}
 
-$("search").addEventListener(
-    "keydown",
-    event => {
+function closeDetails() {
 
-        if (event.key === "Enter") {
+    detailsModal.close();
+}
 
-            event.preventDefault();
+productForm.addEventListener("submit", async event => {
 
-            applyFilters();
-        }
+    event.preventDefault();
+
+    const saveButton = document.getElementById("saveBtn");
+
+    const product = {
+
+        productCode:
+            document.getElementById("productCode").value.trim(),
+
+        productName:
+            document.getElementById("productName").value.trim(),
+
+        productLine:
+            document.getElementById("productLine").value,
+
+        productScale:
+            document.getElementById("productScale").value.trim(),
+
+        productVendor:
+            document.getElementById("productVendor").value.trim(),
+
+        buyPrice:
+            Number(document.getElementById("buyPrice").value),
+
+        msrp:
+            Number(document.getElementById("msrp").value),
+
+        productDescription:
+            document.getElementById("productDescription").value.trim()
+    };
+
+    const isEdit = editingCode !== null;
+
+    const url = isEdit
+        ? API + "/" + encodeURIComponent(editingCode)
+        : API;
+
+    try {
+
+        saveButton.disabled = true;
+
+        formMessage.textContent = "";
+
+        await request(url, {
+
+            method: isEdit ? "PUT" : "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(product)
+        });
+
+        closeForm();
+
+        message.textContent = isEdit
+            ? "Product updated successfully."
+            : "Product added successfully.";
+
+        await loadProducts();
+
+    } catch (error) {
+
+        formMessage.textContent = error.message;
+
+    } finally {
+
+        saveButton.disabled = false;
     }
-);
-
-// Initial Product Load
+});
 
 loadProducts();
