@@ -9,6 +9,7 @@ public record OrdersDto(
         LocalDate shippedDate,
         String status,
         String comments,
-        int customerNumber
+        int customerNumber,
+        String customerName
 ) {
 }

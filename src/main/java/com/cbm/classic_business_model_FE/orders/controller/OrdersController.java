@@ -20,6 +20,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collections;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/orders")
@@ -34,6 +37,7 @@ public class OrdersController {
     @GetMapping({"", "/list"})
     public String listOrders(
             @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
             @RequestParam(name = "q", required = false, defaultValue = "") String query,
             @RequestParam(name = "orderNumber", required = false) Integer orderNumber,
             @RequestParam(name = "customerNumber", required = false) Integer customerNumber,
@@ -41,10 +45,16 @@ public class OrdersController {
             Model model
     ) {
         OrdersPageDto ordersPage = ordersApiClient.getOrders(
-                page, 10, query, orderNumber, customerNumber, status
+                page, size, query, orderNumber, customerNumber, status
         );
 
+        Set<Integer> customerIds = ordersPage.content().stream()
+                .map(OrdersDto::customerNumber)
+                .collect(Collectors.toSet());
+        Map<Integer, String> customerNames = ordersApiClient.getCustomerNames(customerIds);
+
         model.addAttribute("orders", ordersPage.content());
+        model.addAttribute("customerNames", customerNames);
         model.addAttribute("totalOrders", ordersPage.totalElements());
         model.addAttribute("currentPage", ordersPage.currentPage());
         model.addAttribute("totalPages", ordersPage.totalPages());
@@ -64,11 +74,16 @@ public class OrdersController {
     public String viewOrder(@PathVariable int orderNumber, Model model, RedirectAttributes redirectAttributes) {
         return ordersApiClient.getOrderById(orderNumber)
                 .map(order -> {
+                    Map<Integer, String> names = ordersApiClient.getCustomerNames(Set.of(order.customerNumber()));
+                    String resolvedName = (order.customerName() != null && !order.customerName().isBlank())
+                            ? order.customerName()
+                            : names.getOrDefault(order.customerNumber(), "—");
                     model.addAttribute("order", order);
+                    model.addAttribute("customerName", resolvedName);
                     return "orders/detail";
                 })
                 .orElseGet(() -> {
-                    redirectAttributes.addFlashAttribute("errorMessage", "Order #" + orderNumber + " not found.");
+                    redirectAttributes.addFlashAttribute("errorMessage", "Order Number " + orderNumber + " not found.");
                     return "redirect:/orders/list";
                 });
     }
@@ -77,7 +92,7 @@ public class OrdersController {
     public String newOrderForm(Model model) {
         model.addAttribute("isEdit", false);
         model.addAttribute("orderForm", new OrdersDto(
-                0, LocalDate.now(), LocalDate.now().plusDays(7), null, "In Process", "", 0
+                0, LocalDate.now(), LocalDate.now().plusDays(7), null, "In Process", "", 0, null
         ));
         return "orders/form";
     }
@@ -91,7 +106,7 @@ public class OrdersController {
                     return "orders/form";
                 })
                 .orElseGet(() -> {
-                    redirectAttributes.addFlashAttribute("errorMessage", "Order #" + orderNumber + " not found.");
+                    redirectAttributes.addFlashAttribute("errorMessage", "Order Number " + orderNumber + " not found.");
                     return "redirect:/orders/list";
                 });
     }
@@ -110,32 +125,32 @@ public class OrdersController {
                 form.shippedDate(),
                 form.status(),
                 normalizedComments,
-                form.customerNumber()
+                form.customerNumber(),
+                form.customerName()
         );
 
         if (isEdit) {
             ordersApiClient.updateOrder(payload.orderNumber(), payload);
-            redirectAttributes.addFlashAttribute("successMessage", "Order #" + payload.orderNumber() + " updated.");
+            redirectAttributes.addFlashAttribute("successMessage", "Order Number " + payload.orderNumber() + " updated.");
         } else {
             OrdersDto created = ordersApiClient.createOrder(payload);
-            redirectAttributes.addFlashAttribute("successMessage", "Order #" + created.orderNumber() + " created.");
+            redirectAttributes.addFlashAttribute("successMessage", "Order Number " + created.orderNumber() + " created.");
         }
 
         return "redirect:/orders/list";
     }
 
-    // --- Order Details ---
-
     @GetMapping("/details/list")
     public String listOrderDetails(
             @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
             @RequestParam(name = "q", required = false, defaultValue = "") String query,
             @RequestParam(name = "orderNumber", required = false) Integer orderNumber,
             @RequestParam(name = "productCode", required = false, defaultValue = "") String productCode,
             Model model
     ) {
         OrderDetailsPageDto detailsPage = ordersApiClient.getOrderDetails(
-                page, 10, query, orderNumber, productCode
+                page, size, query, orderNumber, productCode
         );
 
         model.addAttribute("details", detailsPage.content());
@@ -183,7 +198,7 @@ public class OrdersController {
                 })
                 .orElseGet(() -> {
                     redirectAttributes.addFlashAttribute("errorMessage",
-                            "Order detail not found for Order #" + orderNumber + " and Product " + productCode);
+                            "Order detail not found for Order Number " + orderNumber + " and Product " + productCode);
                     return "redirect:/orders/details/list";
                 });
     }
@@ -209,17 +224,15 @@ public class OrdersController {
         if (isEdit) {
             ordersApiClient.updateOrderDetail(orderNumber, trimmedCode, payload);
             redirectAttributes.addFlashAttribute("successMessage",
-                    "Updated line item for Order #" + orderNumber + " / " + trimmedCode);
+                    "Updated line item for Order Number " + orderNumber + " / " + trimmedCode);
         } else {
             ordersApiClient.createOrderDetail(payload);
             redirectAttributes.addFlashAttribute("successMessage",
-                    "Created line item for Order #" + orderNumber + " / " + trimmedCode);
+                    "Created line item for Order Number " + orderNumber + " / " + trimmedCode);
         }
 
         return "redirect:/orders/details/list";
     }
-
-    // --- Order Matrix ---
 
     @GetMapping("/matrix/list")
     public String matrixView(
@@ -227,6 +240,7 @@ public class OrdersController {
             @RequestParam(name = "orderNumber", required = false) Integer orderNumber,
             @RequestParam(name = "productCode", required = false, defaultValue = "") String productCode,
             @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
             Model model
     ) {
         String activeMode = ("product".equalsIgnoreCase(mode) || (orderNumber == null && productCode != null && !productCode.isBlank()))
@@ -236,12 +250,12 @@ public class OrdersController {
         OrderMatrixPageDto matrixPage;
         if ("product".equals(activeMode)) {
             matrixPage = (productCode != null && !productCode.isBlank())
-                    ? ordersApiClient.getMatrixByProductCode(productCode, page)
-                    : new OrderMatrixPageDto(Collections.emptyList(), 0, 10, 0, 0, true, true);
+                    ? ordersApiClient.getMatrixByProductCode(productCode, page, size)
+                    : new OrderMatrixPageDto(Collections.emptyList(), 0, size, 0, 0, true, true);
         } else {
             matrixPage = (orderNumber != null && orderNumber > 0)
-                    ? ordersApiClient.getMatrixByOrderNumber(orderNumber, page)
-                    : new OrderMatrixPageDto(Collections.emptyList(), 0, 10, 0, 0, true, true);
+                    ? ordersApiClient.getMatrixByOrderNumber(orderNumber, page, size)
+                    : new OrderMatrixPageDto(Collections.emptyList(), 0, size, 0, 0, true, true);
         }
 
         model.addAttribute("mode", activeMode);

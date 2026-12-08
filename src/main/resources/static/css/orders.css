@@ -279,6 +279,15 @@ tbody tr.clickable-row:hover {
     cursor: default;
 }
 
+.customer-name-cell {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
+    cursor: default;
+}
+
 .status-badge {
     display: inline-block;
     background: #e8f3ee;

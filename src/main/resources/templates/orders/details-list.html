@@ -13,7 +13,7 @@
 <header class="orders-topbar">
     <div class="wrap">
         <a th:href="@{/}" class="brand">Classic Business Model</a>
-        <span>Order Details Management</span>
+        <span>PAGE 02 Order Details Management</span>
     </div>
 </header>
 
@@ -62,10 +62,17 @@
                        th:value="${productCode}"
                        placeholder="Product code...">
 
+                <select name="size" class="filter-input num" aria-label="Rows per page" onchange="this.form.submit()">
+                    <option value="5" th:selected="${pageSize == 5}">5 / page</option>
+                    <option value="10" th:selected="${pageSize == 10}">10 / page</option>
+                    <option value="20" th:selected="${pageSize == 20}">20 / page</option>
+                    <option value="50" th:selected="${pageSize == 50}">50 / page</option>
+                </select>
+
                 <input type="hidden" name="page" value="0">
 
                 <button type="submit" class="btn-primary">Search</button>
-                <a th:href="@{/orders/details/list}" class="page-btn">Clear</a>
+                <a th:href="@{/orders/details/list(size=${pageSize})}" class="page-btn">Clear</a>
             </form>
         </div>
 
@@ -87,7 +94,7 @@
                 <tbody>
                 <tr th:each="item, iterStat : ${details}"
                     class="clickable-row"
-                    th:attr="data-href=@{/orders/matrix/list(mode='product', productCode=${item.id().productCode()})}">
+                    th:attr="data-href=@{/orders/matrix/list(mode='product', productCode=${item.id().productCode()}, size=${pageSize})}">
                     <td class="serial-col" th:text="${(currentPage * pageSize) + iterStat.count}"></td>
                     <td class="orders-number" th:text="${item.id().orderNumber()}"></td>
                     <td><span class="status-badge" th:text="${item.id().productCode()}"></span></td>
@@ -119,36 +126,36 @@
             <div class="pagination" th:if="${totalPages > 1}">
                 <a th:unless="${first}"
                    class="page-btn"
-                   th:href="@{/orders/details/list(page=${currentPage - 1}, q=${q}, productCode=${productCode})}">
+                   th:href="@{/orders/details/list(page=${currentPage - 1}, size=${pageSize}, q=${q}, productCode=${productCode})}">
                     ‹ Previous
                 </a>
                 <span th:if="${first}" class="page-btn disabled">‹ Previous</span>
 
-                <a th:href="@{/orders/details/list(page=0, q=${q}, productCode=${productCode})}"
+                <a th:href="@{/orders/details/list(page=0, size=${pageSize}, q=${q}, productCode=${productCode})}"
                    class="page-btn"
                    th:classappend="${currentPage == 0 ? 'active' : ''}">1</a>
 
                 <a th:if="${totalPages > 1}"
-                   th:href="@{/orders/details/list(page=1, q=${q}, productCode=${productCode})}"
+                   th:href="@{/orders/details/list(page=1, size=${pageSize}, q=${q}, productCode=${productCode})}"
                    class="page-btn"
                    th:classappend="${currentPage == 1 ? 'active' : ''}">2</a>
 
                 <a th:if="${currentPage > 1 && currentPage < totalPages - 1}"
-                   th:href="@{/orders/details/list(page=${currentPage}, q=${q}, productCode=${productCode})}"
+                   th:href="@{/orders/details/list(page=${currentPage}, size=${pageSize}, q=${q}, productCode=${productCode})}"
                    th:text="${currentPage + 1}"
                    class="page-btn active"></a>
 
                 <span th:if="${totalPages > 2}" class="page-ellipsis">...</span>
 
                 <a th:if="${totalPages > 2}"
-                   th:href="@{/orders/details/list(page=${totalPages - 1}, q=${q}, productCode=${productCode})}"
+                   th:href="@{/orders/details/list(page=${totalPages - 1}, size=${pageSize}, q=${q}, productCode=${productCode})}"
                    th:text="${totalPages}"
                    class="page-btn"
                    th:classappend="${currentPage == totalPages - 1 ? 'active' : ''}"></a>
 
                 <a th:unless="${last}"
                    class="page-btn"
-                   th:href="@{/orders/details/list(page=${currentPage + 1}, q=${q}, productCode=${productCode})}">
+                   th:href="@{/orders/details/list(page=${currentPage + 1}, size=${pageSize}, q=${q}, productCode=${productCode})}">
                     Next ›
                 </a>
                 <span th:if="${last}" class="page-btn disabled">Next ›</span>

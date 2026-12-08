@@ -14,7 +14,10 @@ import org.springframework.web.client.RestClient;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Component
 public class OrdersApiClient {
@@ -27,6 +30,33 @@ public class OrdersApiClient {
                 .build();
     }
 
+    public record CustomerInfo(int customerNumber, String customerName) {
+    }
+
+    public Map<Integer, String> getCustomerNames(Set<Integer> customerNumbers) {
+        if (customerNumbers == null || customerNumbers.isEmpty()) {
+            return Collections.emptyMap();
+        }
+        try {
+            List<CustomerInfo> customers = restClient.get()
+                    .uri("/api/customers")
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<List<CustomerInfo>>() {});
+            if (customers == null || customers.isEmpty()) {
+                return Collections.emptyMap();
+            }
+            return customers.stream()
+                    .filter(c -> customerNumbers.contains(c.customerNumber()))
+                    .collect(Collectors.toMap(
+                            CustomerInfo::customerNumber,
+                            c -> (c.customerName() != null && !c.customerName().isBlank()) ? c.customerName() : "—",
+                            (a, b) -> a
+                    ));
+        } catch (Exception ex) {
+            return Collections.emptyMap();
+        }
+    }
+
     public OrdersPageDto getOrders(
             int page,
             int size,
@@ -36,7 +66,7 @@ public class OrdersApiClient {
             String status
     ) {
         int safeInputPage = Math.max(0, page);
-        int effectiveSize = Math.max(1, size);
+        int effectiveSize = (size <= 0) ? 10 : Math.min(size, 200);
 
         boolean hasFilter = (query != null && !query.isBlank())
                 || orderNumber != null
@@ -48,6 +78,7 @@ public class OrdersApiClient {
                     .uri(uriBuilder -> uriBuilder
                             .path("/api/orders")
                             .queryParam("page", safeInputPage)
+                            .queryParam("size", effectiveSize)
                             .build())
                     .retrieve()
                     .body(OrdersPageDto.class);
@@ -124,7 +155,7 @@ public class OrdersApiClient {
             String productCode
     ) {
         int safeInputPage = Math.max(0, page);
-        int effectiveSize = Math.max(1, size);
+        int effectiveSize = (size <= 0) ? 10 : Math.min(size, 200);
 
         boolean hasFilter = (query != null && !query.isBlank())
                 || orderNumber != null
@@ -135,6 +166,7 @@ public class OrdersApiClient {
                     .uri(uriBuilder -> uriBuilder
                             .path("/api/order-details")
                             .queryParam("page", safeInputPage)
+                            .queryParam("size", effectiveSize)
                             .build())
                     .retrieve()
                     .body(OrderDetailsPageDto.class);
@@ -200,42 +232,46 @@ public class OrdersApiClient {
         }
     }
 
-    public OrderMatrixPageDto getMatrixByOrderNumber(int orderNumber, int page) {
+    public OrderMatrixPageDto getMatrixByOrderNumber(int orderNumber, int page, int size) {
         int safePage = Math.max(0, page);
+        int effectiveSize = (size <= 0) ? 10 : Math.min(size, 200);
         try {
             OrderMatrixPageDto response = restClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path("/api/orders-matrix/by-order/{orderNumber}")
                             .queryParam("page", safePage)
+                            .queryParam("size", effectiveSize)
                             .build(orderNumber))
                     .retrieve()
                     .body(OrderMatrixPageDto.class);
 
             return (response != null && response.content() != null)
                     ? response
-                    : new OrderMatrixPageDto(Collections.emptyList(), safePage, 10, 0, 0, true, true);
+                    : new OrderMatrixPageDto(Collections.emptyList(), safePage, effectiveSize, 0, 0, true, true);
         } catch (HttpClientErrorException.BadRequest | HttpClientErrorException.NotFound ex) {
-            return new OrderMatrixPageDto(Collections.emptyList(), safePage, 10, 0, 0, true, true);
+            return new OrderMatrixPageDto(Collections.emptyList(), safePage, effectiveSize, 0, 0, true, true);
         }
     }
 
-    public OrderMatrixPageDto getMatrixByProductCode(String productCode, int page) {
+    public OrderMatrixPageDto getMatrixByProductCode(String productCode, int page, int size) {
         int safePage = Math.max(0, page);
+        int effectiveSize = (size <= 0) ? 10 : Math.min(size, 200);
         String trimmed = productCode.trim();
         try {
             OrderMatrixPageDto response = restClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path("/api/orders-matrix/by-product/{productCode}")
                             .queryParam("page", safePage)
+                            .queryParam("size", effectiveSize)
                             .build(trimmed))
                     .retrieve()
                     .body(OrderMatrixPageDto.class);
 
             return (response != null && response.content() != null)
                     ? response
-                    : new OrderMatrixPageDto(Collections.emptyList(), safePage, 10, 0, 0, true, true);
+                    : new OrderMatrixPageDto(Collections.emptyList(), safePage, effectiveSize, 0, 0, true, true);
         } catch (HttpClientErrorException.BadRequest | HttpClientErrorException.NotFound ex) {
-            return new OrderMatrixPageDto(Collections.emptyList(), safePage, 10, 0, 0, true, true);
+            return new OrderMatrixPageDto(Collections.emptyList(), safePage, effectiveSize, 0, 0, true, true);
         }
     }
 
