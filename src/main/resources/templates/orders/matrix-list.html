@@ -22,6 +22,7 @@
     <div class="breadcrumb">
         <a th:href="@{/}">Home</a> /
         <a th:href="@{/orders/list}">Orders</a> /
+        <a th:href="@{/orders/details/list}">Order Details</a> /
         Order Matrix
     </div>
 
@@ -29,12 +30,18 @@
         <div>
             <span class="section-kicker">JOINED ORDER &amp; LINE INSIGHTS</span>
             <h1>Order Matrix</h1>
-            <p>Query combined order and line item rows by order number or product code.</p>
+            <p th:if="${mode == 'order' && orderNumber != null}"
+               th:text="${'Joined rows for Order Number ' + orderNumber}"></p>
+            <p th:if="${mode == 'product' && productCode != null && !#strings.isEmpty(productCode)}"
+               th:text="${'Joined rows for Product Code ' + productCode}"></p>
+            <p th:if="${(mode != 'order' || orderNumber == null) && (mode != 'product' || productCode == null || #strings.isEmpty(productCode))}">
+                Select a row from Orders or Order Details to load joined rows.
+            </p>
         </div>
 
         <div class="header-actions">
-            <a th:href="@{/orders/list}" class="btn-secondary">Orders</a>
-            <a th:href="@{/orders/details/list}" class="btn-secondary">Order Details</a>
+            <a th:href="@{/orders/list}" class="btn-secondary">Back to Orders</a>
+            <a th:href="@{/orders/details/list}" class="btn-secondary">Back to Order Details</a>
         </div>
     </section>
 
@@ -42,33 +49,9 @@
 
         <div class="table-header">
             <div>
-                <h2>Matrix Rows</h2>
+                <h2>Joined Order &amp; Order Details Rows</h2>
                 <span th:text="${totalRows + ' matching rows'}">0 matching rows</span>
             </div>
-
-            <form class="search-form" th:action="@{/orders/matrix/list}" method="get">
-                <select name="mode" class="filter-input status">
-                    <option value="order" th:selected="${mode == 'order'}">By Order Number</option>
-                    <option value="product" th:selected="${mode == 'product'}">By Product Code</option>
-                </select>
-
-                <input type="number"
-                       class="filter-input num"
-                       name="orderNumber"
-                       th:value="${orderNumber}"
-                       placeholder="Order Number (e.g. 10100)">
-
-                <input type="text"
-                       class="filter-input status"
-                       name="productCode"
-                       th:value="${productCode}"
-                       placeholder="Product Code (e.g. S18_1749)">
-
-                <input type="hidden" name="page" value="0">
-
-                <button type="submit" class="btn-primary">Load Matrix</button>
-                <a th:href="@{/orders/matrix/list}" class="page-btn">Clear</a>
-            </form>
         </div>
 
         <div class="table-responsive">
@@ -110,7 +93,7 @@
 
                 <tr th:style="${#lists.isEmpty(rows)} ? '' : 'display:none'">
                     <td colspan="12" class="empty-message">
-                        Enter an Order Number or Product Code above and click Load Matrix.
+                        No joined rows found. Click a row from Orders or Order Details to view joined records.
                     </td>
                 </tr>
                 </tbody>
@@ -132,12 +115,27 @@
                 </a>
                 <span th:if="${first}" class="page-btn disabled">‹ Previous</span>
 
-                <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
-                   th:href="@{/orders/matrix/list(page=${i}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
-                   th:text="${i + 1}"
+                <a th:href="@{/orders/matrix/list(page=0, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
                    class="page-btn"
-                   th:classappend="${i == currentPage ? 'active' : ''}">
-                </a>
+                   th:classappend="${currentPage == 0 ? 'active' : ''}">1</a>
+
+                <a th:if="${totalPages > 1}"
+                   th:href="@{/orders/matrix/list(page=1, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
+                   class="page-btn"
+                   th:classappend="${currentPage == 1 ? 'active' : ''}">2</a>
+
+                <a th:if="${currentPage > 1 && currentPage < totalPages - 1}"
+                   th:href="@{/orders/matrix/list(page=${currentPage}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
+                   th:text="${currentPage + 1}"
+                   class="page-btn active"></a>
+
+                <span th:if="${totalPages > 2}" class="page-ellipsis">...</span>
+
+                <a th:if="${totalPages > 2}"
+                   th:href="@{/orders/matrix/list(page=${totalPages - 1}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
+                   th:text="${totalPages}"
+                   class="page-btn"
+                   th:classappend="${currentPage == totalPages - 1 ? 'active' : ''}"></a>
 
                 <a th:unless="${last}"
                    class="page-btn"
