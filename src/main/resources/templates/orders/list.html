@@ -1,11 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Listing page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Classic Business Model</title>
+    <link rel="stylesheet" th:href="@{/css/orders.css}">
 </head>
+
 <body>
 
-<h1>Orders Module</h1>
+<header class="orders-topbar">
+    <div class="wrap">
+        <a th:href="@{/}" class="brand">Classic Business Model</a>
+        <span>Orders Management</span>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="breadcrumb">
+        <a th:href="@{/}">Home</a> / Orders
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage != null}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" th:if="${errorMessage != null}" th:text="${errorMessage}"></div>
+
+    <section class="page-header">
+        <div>
+            <span class="section-kicker">SALES &amp; FULFILLMENT</span>
+            <h1>Orders Management</h1>
+            <p>View and manage customer orders and fulfillment statuses.</p>
+        </div>
+
+        <div class="header-actions">
+            <a th:href="@{/orders/details/list}" class="btn-secondary">Order Details</a>
+            <a th:href="@{/orders/matrix/list}" class="btn-secondary">Order Matrix</a>
+            <a th:href="@{/orders/new}" class="btn-primary">+ Add Order</a>
+        </div>
+    </section>
+
+    <section class="table-card">
+
+        <div class="table-header">
+            <div>
+                <h2>All Orders</h2>
+                <span th:text="${totalOrders + ' orders'}">0 orders</span>
+            </div>
+
+            <form class="search-form" th:action="@{/orders/list}" method="get">
+                <input type="search"
+                       id="searchInput"
+                       name="q"
+                       th:value="${q}"
+                       placeholder="Search keyword or comment...">
+
+                <input type="number"
+                       class="filter-input num"
+                       name="orderNumber"
+                       th:value="${orderNumber}"
+                       placeholder="Order Number">
+
+                <input type="number"
+                       class="filter-input num"
+                       name="customerNumber"
+                       th:value="${customerNumber}"
+                       placeholder="Customer Number">
+
+                <select name="status" class="filter-input status" aria-label="Order Status">
+                    <option value="">All Statuses</option>
+                    <option value="Shipped" th:selected="${status == 'Shipped'}">Shipped</option>
+                    <option value="Resolved" th:selected="${status == 'Resolved'}">Resolved</option>
+                    <option value="Cancelled" th:selected="${status == 'Cancelled'}">Cancelled</option>
+                    <option value="On Hold" th:selected="${status == 'On Hold'}">On Hold</option>
+                    <option value="Disputed" th:selected="${status == 'Disputed'}">Disputed</option>
+                    <option value="In Process" th:selected="${status == 'In Process'}">In Process</option>
+                </select>
+
+                <input type="hidden" name="page" value="0">
+
+                <button type="submit" class="btn-primary">Search</button>
+                <a th:href="@{/orders/list}" class="page-btn">Clear</a>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table id="ordersTable">
+                <thead>
+                <tr>
+                    <th>S. No.</th>
+                    <th>ORDER NUMBER</th>
+                    <th>CUSTOMER NUMBER</th>
+                    <th>Order Date</th>
+                    <th>Required Date</th>
+                    <th>Shipped Date</th>
+                    <th>Status</th>
+                    <th>Comments</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="order, iterStat : ${orders}" class="orders-row">
+                    <td class="serial-col" th:text="${(currentPage * pageSize) + iterStat.count}"></td>
+                    <td class="orders-number" th:text="${order.orderNumber()}"></td>
+                    <td th:text="${order.customerNumber()}"></td>
+                    <td th:text="${order.orderDate()}"></td>
+                    <td th:text="${order.requiredDate()}"></td>
+                    <td th:text="${order.shippedDate() != null ? order.shippedDate() : '—'}"></td>
+                    <td>
+                        <span class="status-badge" th:text="${order.status()}"></span>
+                    </td>
+                    <td class="comments-cell"
+                        th:text="${order.comments() != null && !#strings.isEmpty(order.comments()) ? order.comments() : '—'}"
+                        th:title="${order.comments() != null && !#strings.isEmpty(order.comments()) ? order.comments() : ''}"></td>
+                    <td>
+                        <div class="actions">
+                            <a th:href="@{/orders/{orderNumber}(orderNumber=${order.orderNumber()})}" class="btn-view">View</a>
+                            <a th:href="@{/orders/{orderNumber}/edit(orderNumber=${order.orderNumber()})}" class="btn-edit">Edit</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr id="emptyRow" th:style="${#lists.isEmpty(orders)} ? '' : 'display:none'">
+                    <td colspan="9" class="empty-message">No orders found.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="recordCount"
+                  th:if="${!#lists.isEmpty(orders)}"
+                  th:text="${'Showing ' + (currentPage * pageSize + 1) + '–' + (currentPage * pageSize + #lists.size(orders)) + ' of ' + totalOrders + ' orders'}">
+            </span>
+            <span th:if="${#lists.isEmpty(orders)}">Showing 0 orders on this page</span>
+
+            <div class="pagination" th:if="${totalPages > 1}">
+                <a th:unless="${first}"
+                   class="page-btn"
+                   th:href="@{/orders/list(page=${currentPage - 1}, q=${q}, orderNumber=${orderNumber}, customerNumber=${customerNumber}, status=${status})}">
+                    ‹ Previous
+                </a>
+                <span th:if="${first}" class="page-btn disabled">‹ Previous</span>
+
+                <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                   th:href="@{/orders/list(page=${i}, q=${q}, orderNumber=${orderNumber}, customerNumber=${customerNumber}, status=${status})}"
+                   th:text="${i + 1}"
+                   class="page-btn"
+                   th:classappend="${i == currentPage ? 'active' : ''}">
+                </a>
+
+                <a th:unless="${last}"
+                   class="page-btn"
+                   th:href="@{/orders/list(page=${currentPage + 1}, q=${q}, orderNumber=${orderNumber}, customerNumber=${customerNumber}, status=${status})}">
+                    Next ›
+                </a>
+                <span th:if="${last}" class="page-btn disabled">Next ›</span>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        Classic Business Model | Orders Management
+    </footer>
+
+</main>
+
+<script th:src="@{/js/Orders.js}"></script>
+
 </body>
 </html>

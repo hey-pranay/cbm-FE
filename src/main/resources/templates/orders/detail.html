@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${'Order Number ' + order.orderNumber() + ' | Classic Business Model'}">Order Detail</title>
+    <link rel="stylesheet" th:href="@{/css/orders.css}">
+</head>
+
+<body>
+
+<header class="orders-topbar">
+    <div class="wrap">
+        <a th:href="@{/}" class="brand">Classic Business Model</a>
+        <span>Orders Management</span>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="breadcrumb">
+        <a th:href="@{/}">Home</a> /
+        <a th:href="@{/orders/list}">Orders</a> /
+        <span th:text="${'Order Number ' + order.orderNumber()}">Order</span>
+    </div>
+
+    <section class="page-header">
+        <div>
+            <span class="section-kicker">ORDER RECORD</span>
+            <h1 th:text="${'Order Number ' + order.orderNumber()}">Order</h1>
+            <p th:text="${'Customer Number ' + order.customerNumber()}"></p>
+        </div>
+        <div class="header-actions">
+            <a th:href="@{/orders/matrix/list(orderNumber=${order.orderNumber()})}" class="btn-secondary">View Matrix</a>
+            <a th:href="@{/orders/{orderNumber}/edit(orderNumber=${order.orderNumber()})}" class="btn-primary">Edit Order</a>
+        </div>
+    </section>
+
+    <section class="table-card detail-card">
+        <dl class="detail-grid">
+            <div><dt>Order Number</dt><dd th:text="${order.orderNumber()}"></dd></div>
+            <div><dt>Customer Number</dt><dd th:text="${order.customerNumber()}"></dd></div>
+            <div><dt>Status</dt><dd><span class="status-badge" th:text="${order.status()}"></span></dd></div>
+            <div><dt>Order Date</dt><dd th:text="${order.orderDate()}"></dd></div>
+            <div><dt>Required Date</dt><dd th:text="${order.requiredDate()}"></dd></div>
+            <div><dt>Shipped Date</dt><dd th:text="${order.shippedDate() != null ? order.shippedDate() : '—'}"></dd></div>
+            <div class="span-2"><dt>Comments</dt><dd th:text="${order.comments() != null && !#strings.isEmpty(order.comments()) ? order.comments() : '—'}"></dd></div>
+        </dl>
+    </section>
+
+    <footer>Classic Business Model | Orders Management</footer>
+</main>
+
+</body>
+</html>
