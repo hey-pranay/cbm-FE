@@ -14,27 +14,27 @@ public class WebController {
 
     @GetMapping("/products/list")
     public String products() {
-        return "products/list";
+        return "product-lines/listings";
     }
 
-    @GetMapping("/employees/list")
-    public String employees() {
-        return "employees/list";
-    }
+//    @GetMapping("/employees/list")
+//    public String employees() {
+//        return "employees/list";
+//    }
 
     @GetMapping("/customers/list")
     public String customers() {
-        return "customers/list";
+        return "product-lines/listings";
     }
 
     @GetMapping("/product-lines/list")
     public String productLines() {
-        return "product-lines/list";
+        return "product-lines/listings";
     }
 
     @GetMapping("/orders/list")
     public String orders() {
-        return "orders/list";
+        return "product-lines/listings";
     }
 
 }

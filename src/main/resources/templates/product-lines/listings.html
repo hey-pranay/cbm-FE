@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Lines | Classic Business Model</title>
+
+    <!-- Shared styles first -->
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" th:href="@{/css/product-lines/listings.css}">
+
+    <!-- Backend API base URL -->
+    <script th:inline="javascript">
+        const BASE_URL =
+            /*[[${@environment.getProperty('backend.api.base-url')}]]*/ "";
+    </script>
+</head>
+
+<body class="product-lines-page">
+
+<!-- Shared Header -->
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<main class="page-container">
+    <div class="wrap">
+
+        <!-- Page Introduction -->
+        <section class="page-intro">
+
+            <div class="page-intro-content">
+                <p class="section-kicker">PRODUCT MANAGEMENT</p>
+
+                <h1>Product Lines</h1>
+
+                <p class="page-description">
+                    Explore and manage the different product categories
+                    available in the Classic Business Model.
+                </p>
+            </div>
+
+            <div class="total-count-card">
+                <span class="count-label">TOTAL PRODUCT LINES</span>
+                <strong id="totalCount">0</strong>
+            </div>
+
+        </section>
+
+        <!-- Listing Section -->
+        <section class="listing-section">
+
+            <!-- Section Heading -->
+            <div class="section-heading">
+
+                <div>
+                    <h2>Our Collection</h2>
+                    <p>Browse and manage the available product categories.</p>
+                </div>
+
+                <a th:href="@{/product-lines/add}"
+                   class="btn btn-add">
+                    <span aria-hidden="true">+</span>
+                    Add Product Line
+                </a>
+
+            </div>
+
+            <!-- Search, Sort and Page Size -->
+            <div class="listing-toolbar">
+
+                <div class="search-box">
+
+                    <div class="search-input-wrapper">
+
+                        <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search product lines..."
+                                aria-label="Search product lines">
+
+                        <button
+                                type="button"
+                                id="clearSearchButton"
+                                class="clear-search-button"
+                                title="Clear search"
+                                aria-label="Clear search"
+                                hidden>
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <button
+                            type="button"
+                            id="searchButton"
+                            class="btn btn-search">
+                        Search
+                    </button>
+
+                </div>
+
+                <div class="listing-filters">
+
+                    <div class="filter-group">
+                        <label for="sortSelect">Sort by</label>
+
+                        <select id="sortSelect">
+                            <option value="asc">Name: A to Z</option>
+                            <option value="desc">Name: Z to A</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="pageSize">Records</label>
+
+                        <select id="pageSize">
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Loading State -->
+            <div
+                    id="loadingMessage"
+                    class="message loading-state"
+                    role="status"
+                    aria-live="polite">
+
+                <span class="loading-spinner"></span>
+                <span>Loading product lines...</span>
+
+            </div>
+
+            <!-- Error State -->
+            <div
+                    id="errorMessage"
+                    class="message error-state hidden"
+                    role="alert">
+                Unable to load product lines. Please try again.
+            </div>
+
+            <!-- Empty Database State -->
+            <div
+                    id="emptyMessage"
+                    class="message empty-state hidden">
+
+                <h3>No Product Lines Found</h3>
+
+                <p>
+                    There are currently no product lines available.
+                </p>
+
+                <a th:href="@{/product-lines/add}"
+                   class="btn btn-add empty-add-button">
+                    Add Your First Product Line
+                </a>
+
+            </div>
+
+            <!-- No Search Results State -->
+            <div
+                    id="searchEmptyMessage"
+                    class="message empty-state hidden">
+
+                <h3>No Matching Results</h3>
+
+                <p>
+                    Try searching with a different product-line name.
+                </p>
+
+            </div>
+
+            <!-- Product Lines Table -->
+            <div id="tableWrapper" class="table-wrapper hidden">
+
+                <table class="product-lines-table">
+
+                    <thead>
+                    <tr>
+                        <th scope="col">SR No.</th>
+                        <th scope="col">Product Line</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="productLinesTableBody">
+                    <!-- Rows generated by JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Pagination -->
+            <div
+                    id="paginationContainer"
+                    class="pagination hidden">
+
+                <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="previousButton"
+                        disabled>
+                    Previous
+                </button>
+
+                <span id="pageInfo">Page 1 of 1</span>
+
+                <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="nextButton"
+                        disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<!-- Shared Footer -->
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:src="@{/js/product-lines/listings.js}"></script>
+
+</body>
+</html>

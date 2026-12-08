@@ -57,6 +57,6 @@ public class EmployeeController {
 
         model.addAttribute("keyword", keyword);
 
-        return "employees/list";
+        return "product-lines/listings";
     }
 }
