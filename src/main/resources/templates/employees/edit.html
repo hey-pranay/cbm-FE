@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Employee | Classic Business Model</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/employee.css}">
+
+</head>
+
+<body>
+
+<header class="employee-topbar">
+
+    <div class="wrap">
+
+        <a th:href="@{/}" class="brand">
+            Classic Business Model
+        </a>
+
+        <span>Employee Management</span>
+
+    </div>
+
+</header>
+
+<main class="wrap">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+
+        <a th:href="@{/}">Home</a>
+
+        /
+
+        <a th:href="@{/employees/list}">
+            Employees
+        </a>
+
+        / Edit Employee
+
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+
+        <div>
+
+            <span class="section-kicker">
+                PEOPLE &amp; OPERATIONS
+            </span>
+
+            <h1>Edit Employee</h1>
+
+            <p>
+                Update existing employee information.
+            </p>
+
+        </div>
+
+        <a th:href="@{/employees/list}"
+           class="btn-secondary">
+            ← Back to Employees
+        </a>
+
+    </section>
+
+    <!-- Error Message -->
+    <div class="error-message"
+         role="alert"
+         th:if="${errorMessage != null}"
+         th:text="${errorMessage}">
+    </div>
+
+    <!-- Edit Form -->
+    <section class="form-card">
+
+        <div class="form-card-header">
+
+            <h2>Employee Information</h2>
+
+            <p>
+                Update the required employee details.
+                Employee number cannot be modified.
+            </p>
+
+        </div>
+
+        <form th:action="@{/employees/{id}/edit(id=${employeeId})}"
+              th:object="${employee}"
+              method="post">
+
+            <div class="error-message"
+                 role="alert"
+                 th:if="${#fields.hasAnyErrors()}">
+
+                <p th:each="error : ${#fields.allErrors()}"
+                   th:text="${error}">
+                </p>
+
+            </div>
+
+            <!-- Reusable Form Fields -->
+            <div th:replace="~{employees/form-fields :: fields(true)}">
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+
+                <a class="btn-secondary"
+                   th:href="@{/employees/{id}(id=${employeeId})}">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn-primary">
+                    Update Employee
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <footer>
+        Classic Business Model | Employee Management
+    </footer>
+
+</main>
+
+</body>
+</html>

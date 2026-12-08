@@ -48,11 +48,18 @@
             <p>View and manage employee information.</p>
         </div>
 
-        <button class="btn-primary" disabled>
+        <a class="btn-primary"
+           th:href="@{/employees/add}">
             + Add Employee
-        </button>
+        </a>
 
     </section>
+
+    <div class="success-message"
+         role="status"
+         th:if="${successMessage != null}"
+         th:text="${successMessage}">
+    </div>
 
     <section class="table-card">
 
@@ -138,13 +145,15 @@
                     <td>
                         <div class="actions">
 
-                            <button class="btn-view" disabled>
+                            <a class="btn-view"
+                               th:href="@{/employees/{id}(id=${employee.employeeNumber()})}">
                                 View
-                            </button>
+                            </a>
 
-                            <button class="btn-edit" disabled>
+                            <a class="btn-edit"
+                               th:href="@{/employees/{id}/edit(id=${employee.employeeNumber()})}">
                                 Edit
-                            </button>
+                            </a>
 
                         </div>
                     </td>
