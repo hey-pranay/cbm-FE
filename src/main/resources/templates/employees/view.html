@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Details | Classic Business Model</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/employee.css}">
+
+</head>
+
+<body>
+
+<header class="employee-topbar">
+
+    <div class="wrap">
+
+        <a th:href="@{/}" class="brand">
+            Classic Business Model
+        </a>
+
+        <span>Employee Management</span>
+
+    </div>
+
+</header>
+
+<main class="wrap">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+
+        <a th:href="@{/}">Home</a>
+
+        /
+
+        <a th:href="@{/employees/list}">
+            Employees
+        </a>
+
+        / Employee Details
+
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+
+        <div>
+
+            <span class="section-kicker">
+                PEOPLE &amp; OPERATIONS
+            </span>
+
+            <h1>Employee Details</h1>
+
+            <p>
+                View complete employee information.
+            </p>
+
+        </div>
+
+        <a class="btn-secondary"
+           th:href="@{/employees/list}">
+            ← Back to Employees
+        </a>
+
+    </section>
+
+    <!-- Details Card -->
+    <section class="details-card">
+
+        <!-- Employee Profile -->
+        <div class="employee-profile">
+
+            <div class="employee-avatar"
+                 th:text="${#strings.substring(employee.firstName(), 0, 1)
+                 + #strings.substring(employee.lastName(), 0, 1)}">
+                AF
+            </div>
+
+            <div>
+
+                <h2 th:text="${employee.firstName()
+                    + ' ' + employee.lastName()}">
+                    Employee Name
+                </h2>
+
+                <span class="job-badge"
+                      th:text="${employee.jobTitle()}">
+                    Job Title
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Employee Details -->
+        <div class="details-grid">
+
+        <div class="detail-item">
+
+            <span>First Name</span>
+
+            <strong th:text="${employee.firstName() ?: ''}">
+            </strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Last Name</span>
+
+            <strong th:text="${employee.lastName() ?: ''}">
+            </strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Email Address</span>
+
+            <strong th:text="${employee.email() ?: ''}">
+            </strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Extension</span>
+
+            <strong th:text="${employee.extension() ?: ''}">
+            </strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Job Title</span>
+
+            <strong th:text="${employee.jobTitle() ?: ''}">
+            </strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Office City</span>
+
+            <strong th:text="${employee.officeCity() ?: ''}">
+            </strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Office Country</span>
+
+            <strong th:text="${employee.officeCountry() ?: ''}">
+            </strong>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span>Reporting Manager</span>
+
+            <strong th:text="${employee.managerName() ?: ''}">
+            </strong>
+
+        </div>
+
+    </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+
+            <a th:href="@{/employees/list}"
+               class="btn-secondary">
+                Back
+            </a>
+
+            <a class="btn-primary"
+               th:href="@{/employees/{id}/edit(id=${employee.employeeNumber()})}">
+                Edit Employee
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Classic Business Model | Employee Management
+    </footer>
+
+</main>
+
+</body>
+</html>

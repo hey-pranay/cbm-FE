@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit ? 'Edit Order | Classic Business Model' : 'New Order | Classic Business Model'}">Order Form</title>
+    <link rel="stylesheet" th:href="@{/css/orders.css}">
+</head>
+
+<body>
+
+<header class="orders-topbar">
+    <div class="wrap">
+        <a th:href="@{/}" class="brand">Classic Business Model</a>
+        <span>Orders Management</span>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="breadcrumb">
+        <a th:href="@{/}">Home</a> /
+        <a th:href="@{/orders/list}">Orders</a> /
+        <span th:text="${isEdit ? 'Edit' : 'New'}">Form</span>
+    </div>
+
+    <section class="page-header">
+        <div>
+            <span class="section-kicker">SALES &amp; FULFILLMENT</span>
+            <h1 th:text="${isEdit ? 'Edit Order Number ' + orderForm.orderNumber() : 'Create Order'}">Order Form</h1>
+        </div>
+        <a th:href="@{/orders/list}" class="btn-secondary">Back to List</a>
+    </section>
+
+    <section class="table-card form-card">
+        <form th:action="@{/orders/save}" th:object="${orderForm}" method="post" class="crud-form">
+            <input type="hidden" name="isEdit" th:value="${isEdit}">
+
+            <div class="form-row">
+                <label>
+                    <span>Order Number</span>
+                    <input type="number" th:field="*{orderNumber}" th:readonly="${isEdit}" required>
+                </label>
+                <label>
+                    <span>Customer Number</span>
+                    <input type="number" th:field="*{customerNumber}" required>
+                </label>
+                <label>
+                    <span>Status</span>
+                    <select th:field="*{status}" required>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="On Hold">On Hold</option>
+                        <option value="Disputed">Disputed</option>
+                        <option value="In Process">In Process</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="form-row">
+                <label>
+                    <span>Order Date</span>
+                    <input type="date" th:field="*{orderDate}" required>
+                </label>
+                <label>
+                    <span>Required Date</span>
+                    <input type="date" th:field="*{requiredDate}" required>
+                </label>
+                <label>
+                    <span>Shipped Date</span>
+                    <input type="date" th:field="*{shippedDate}">
+                </label>
+            </div>
+
+            <label class="full-width">
+                <span>Comments</span>
+                <textarea th:field="*{comments}" rows="3" placeholder="Optional order comments..."></textarea>
+            </label>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" th:text="${isEdit ? 'Update Order' : 'Create Order'}">Save</button>
+                <a th:href="@{/orders/list}" class="page-btn">Cancel</a>
+            </div>
+        </form>
+    </section>
+
+    <footer>Classic Business Model | Orders Management</footer>
+</main>
+
+</body>
+</html>

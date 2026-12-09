@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Matrix | Classic Business Model</title>
+    <link rel="stylesheet" th:href="@{/css/orders.css}">
+</head>
+
+<body>
+
+<header class="orders-topbar">
+    <div class="wrap">
+        <a th:href="@{/}" class="brand">Classic Business Model</a>
+        <span>Order Matrix View</span>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="breadcrumb">
+        <a th:href="@{/}">Home</a> /
+        <a th:href="@{/orders/list}">Orders</a> /
+        <a th:href="@{/orders/details/list}">Order Details</a> /
+        Order Matrix
+    </div>
+
+    <section class="page-header">
+        <div>
+            <span class="section-kicker">JOINED ORDER &amp; LINE INSIGHTS</span>
+            <h1>Order Matrix</h1>
+            <p th:if="${mode == 'order' && orderNumber != null}"
+               th:text="${'Joined rows for Order Number ' + orderNumber}"></p>
+            <p th:if="${mode == 'product' && productCode != null && !#strings.isEmpty(productCode)}"
+               th:text="${'Joined rows for Product Code ' + productCode}"></p>
+            <p th:if="${(mode != 'order' || orderNumber == null) && (mode != 'product' || productCode == null || #strings.isEmpty(productCode))}">
+                Select a row from Orders or Order Details to load joined rows.
+            </p>
+        </div>
+
+        <div class="header-actions">
+            <a th:href="@{/orders/list}" class="btn-secondary">Back to Orders</a>
+            <a th:href="@{/orders/details/list}" class="btn-secondary">Back to Order Details</a>
+        </div>
+    </section>
+
+    <section class="table-card">
+
+        <div class="table-header">
+            <div>
+                <h2>Joined Order &amp; Order Details Rows</h2>
+                <span th:text="${totalRows + ' matching rows'}">0 matching rows</span>
+            </div>
+
+            <form class="search-form" th:action="@{/orders/matrix/list}" method="get">
+                <input type="hidden" name="mode" th:value="${mode}">
+                <input type="hidden" name="orderNumber" th:if="${orderNumber != null}" th:value="${orderNumber}">
+                <input type="hidden" name="productCode" th:if="${productCode != null && !#strings.isEmpty(productCode)}" th:value="${productCode}">
+                <input type="hidden" name="page" value="0">
+
+                <select name="size" class="filter-input num" aria-label="Rows per page" onchange="this.form.submit()">
+                    <option value="5" th:selected="${pageSize == 5}">5 / page</option>
+                    <option value="10" th:selected="${pageSize == 10}">10 / page</option>
+                    <option value="20" th:selected="${pageSize == 20}">20 / page</option>
+                    <option value="50" th:selected="${pageSize == 50}">50 / page</option>
+                </select>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                <tr>
+                    <th>S. No.</th>
+                    <th>ORDER NUMBER</th>
+                    <th>Product Code</th>
+                    <th>LINE NUMBER</th>
+                    <th>Qty</th>
+                    <th>Price Each</th>
+                    <th>Line Total</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Shipped Date</th>
+                    <th>CUSTOMER NUMBER</th>
+                    <th>CUSTOMER NAME</th>
+                    <th>Comments</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="row, iterStat : ${rows}">
+                    <td class="serial-col" th:text="${(currentPage * pageSize) + iterStat.count}"></td>
+                    <td class="orders-number" th:text="${row.orderNumber()}"></td>
+                    <td><span class="status-badge" th:text="${row.productCode()}"></span></td>
+                    <td th:text="${row.orderLineNumber()}"></td>
+                    <td th:text="${row.quantityOrdered()}"></td>
+                    <td th:text="${'$' + #numbers.formatDecimal(row.priceEach(), 1, 'COMMA', 2, 'POINT')}"></td>
+                    <td th:text="${'$' + #numbers.formatDecimal(row.lineTotal(), 1, 'COMMA', 2, 'POINT')}"></td>
+                    <td><span class="status-badge" th:text="${row.status()}"></span></td>
+                    <td th:text="${row.orderDate()}"></td>
+                    <td th:text="${row.shippedDate() != null ? row.shippedDate() : '—'}"></td>
+                    <td th:text="${row.customerNumber()}"></td>
+                    <td class="customer-name-cell"
+                        th:with="resolvedName=${row.customerName() != null && !#strings.isEmpty(row.customerName()) ? row.customerName() : '—'}"
+                        th:text="${resolvedName}"
+                        th:title="${resolvedName != '—' ? resolvedName : ''}"></td>                    <td class="comments-cell"
+                        th:text="${row.comments() != null && !#strings.isEmpty(row.comments()) ? row.comments() : '—'}"
+                        th:title="${row.comments() != null && !#strings.isEmpty(row.comments()) ? row.comments() : ''}"></td>
+                </tr>
+
+                <tr th:style="${#lists.isEmpty(rows)} ? '' : 'display:none'">
+                    <td colspan="13" class="empty-message">
+                        No joined rows found. Click a row from Orders or Order Details to view joined records.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="recordCount"
+                  th:if="${!#lists.isEmpty(rows)}"
+                  th:text="${'Showing ' + (currentPage * pageSize + 1) + '–' + (currentPage * pageSize + #lists.size(rows)) + ' of ' + totalRows + ' rows'}">
+            </span>
+            <span th:if="${#lists.isEmpty(rows)}">Showing 0 rows on this page</span>
+
+            <div class="pagination" th:if="${totalPages > 1}">
+                <a th:unless="${first}"
+                   class="page-btn"
+                   th:href="@{/orders/matrix/list(page=${currentPage - 1}, size=${pageSize}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}">
+                    ‹ Previous
+                </a>
+                <span th:if="${first}" class="page-btn disabled">‹ Previous</span>
+
+                <a th:href="@{/orders/matrix/list(page=0, size=${pageSize}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
+                   class="page-btn"
+                   th:classappend="${currentPage == 0 ? 'active' : ''}">1</a>
+
+                <a th:if="${totalPages > 1}"
+                   th:href="@{/orders/matrix/list(page=1, size=${pageSize}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
+                   class="page-btn"
+                   th:classappend="${currentPage == 1 ? 'active' : ''}">2</a>
+
+                <a th:if="${currentPage > 1 && currentPage < totalPages - 1}"
+                   th:href="@{/orders/matrix/list(page=${currentPage}, size=${pageSize}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
+                   th:text="${currentPage + 1}"
+                   class="page-btn active"></a>
+
+                <span th:if="${totalPages > 2}" class="page-ellipsis">...</span>
+
+                <a th:if="${totalPages > 2}"
+                   th:href="@{/orders/matrix/list(page=${totalPages - 1}, size=${pageSize}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}"
+                   th:text="${totalPages}"
+                   class="page-btn"
+                   th:classappend="${currentPage == totalPages - 1 ? 'active' : ''}"></a>
+
+                <a th:unless="${last}"
+                   class="page-btn"
+                   th:href="@{/orders/matrix/list(page=${currentPage + 1}, size=${pageSize}, mode=${mode}, orderNumber=${orderNumber}, productCode=${productCode})}">
+                    Next ›
+                </a>
+                <span th:if="${last}" class="page-btn disabled">Next ›</span>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>Classic Business Model | Order Matrix View</footer>
+</main>
+
+</body>
+</html>

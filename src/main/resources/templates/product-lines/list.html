@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ClassicBusinessModel</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/products.css}">
+
+    <script th:src="@{/js/product-lines.js}" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">ClassicBusinessModel</div>
+
+    <a class="secondary-btn" th:href="@{/}">
+        Back to Home
+    </a>
+</header>
+
+<main class="container">
+
+    <h1>productlines</h1>
+
+    <div id="message" role="status"></div>
+
+    <div class="table-card">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>productLine</th>
+                    <th>textDescription</th>
+                </tr>
+                </thead>
+
+                <tbody id="productLineTable">
+                <tr>
+                    <td colspan="2">
+                        Loading...
+                    </td>
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
