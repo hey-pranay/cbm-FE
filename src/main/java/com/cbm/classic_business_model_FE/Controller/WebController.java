@@ -16,10 +16,10 @@ public class WebController {
         return "products/list";
     }
 
-    @GetMapping("/employees/list")
-    public String employees() {
-        return "employees/list";
-    }
+//    @GetMapping("/employees/list")
+//    public String employees() {
+//        return "employees/list";
+//    }
 
     @GetMapping("/product-lines/list")
     public String productLines() {

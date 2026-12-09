@@ -489,3 +489,300 @@ footer {
         transition: none !important;
     }
 }
+
+/*//new code*/
+
+/* ========================================
+   Employee Add, View and Edit Screens
+   ======================================== */
+
+/* Secondary Button */
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s ease;
+}
+
+.btn-secondary:hover {
+    background: #edf3f0;
+}
+
+/* Form and Details Cards */
+
+.form-card,
+.details-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 3px 9px #16382c08;
+}
+
+.form-card {
+    max-width: 1000px;
+}
+
+.details-card {
+    max-width: 1000px;
+}
+
+/* Card Header */
+
+.form-card-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+}
+
+.form-card-header h2 {
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.form-card-header p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Form Layout */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--ink);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .18s ease,
+    box-shadow .18s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px #146e6115;
+}
+
+.form-group input::placeholder {
+    color: #87949b;
+}
+
+.form-group input[readonly] {
+    background: var(--paper);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.form-group small {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.required {
+    color: #b91c1c;
+}
+
+/* Form Footer */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 28px;
+    border-top: 1px solid var(--line);
+    background: #fafcfb;
+}
+
+.form-actions .btn-primary,
+.form-actions .btn-secondary {
+    min-width: 110px;
+}
+
+/* Employee Profile Header */
+
+.employee-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 28px;
+    border-bottom: 1px solid var(--line);
+    background: #fafcfb;
+}
+
+.employee-avatar {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8f3ee;
+    color: var(--teal);
+    border: 1px solid #bdd9ce;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.employee-profile h2 {
+    font-size: 25px;
+    letter-spacing: -.5px;
+    margin: 0 0 10px;
+}
+
+/* Employee Details */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 30px;
+    padding: 12px 28px 28px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.detail-item span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.detail-item strong {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+/* Success Message */
+
+.success-message {
+    background: #e8f3ee;
+    border: 1px solid #bdd9ce;
+    color: var(--teal);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Form Error Message */
+
+.form-card form > .error-message {
+    margin: 20px 28px 0;
+}
+
+.error-message p {
+    margin: 5px 0;
+}
+
+/* Keyboard Accessibility */
+
+.btn-secondary:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+}
+
+/* Mobile Responsive Forms */
+
+@media (max-width: 768px) {
+
+    .form-grid,
+    .details-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .form-card-header {
+        padding: 20px;
+    }
+
+    .employee-profile {
+        padding: 20px;
+        gap: 14px;
+    }
+
+    .employee-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 20px;
+    }
+
+    .employee-profile h2 {
+        font-size: 21px;
+    }
+
+    .form-actions {
+        padding: 18px 20px;
+        flex-wrap: wrap;
+    }
+
+    .form-actions .btn-primary,
+    .form-actions .btn-secondary {
+        flex: 1;
+    }
+
+    .form-card form > .error-message {
+        margin: 16px 20px 0;
+    }
+
+    .detail-item {
+        padding: 12px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .form-group input,
+    .form-group select,
+    .btn-secondary {
+        transition: none;
+    }
+}
