@@ -104,94 +104,134 @@
         <!-- Employee Details -->
         <div class="details-grid">
 
-        <div class="detail-item">
+            <div class="detail-item">
 
-            <span>First Name</span>
+                <span>First Name</span>
 
-            <strong th:text="${employee.firstName() ?: ''}">
-            </strong>
+                <strong th:text="${employee.firstName() ?: ''}">
+                </strong>
 
-        </div>
+            </div>
 
-        <div class="detail-item">
+            <div class="detail-item">
 
-            <span>Last Name</span>
+                <span>Last Name</span>
 
-            <strong th:text="${employee.lastName() ?: ''}">
-            </strong>
+                <strong th:text="${employee.lastName() ?: ''}">
+                </strong>
 
-        </div>
+            </div>
 
-        <div class="detail-item">
+            <div class="detail-item">
 
-            <span>Email Address</span>
+                <span>Email Address</span>
 
-            <strong th:text="${employee.email() ?: ''}">
-            </strong>
+                <strong th:text="${employee.email() ?: ''}">
+                </strong>
 
-        </div>
+            </div>
 
-        <div class="detail-item">
+            <div class="detail-item">
 
-            <span>Extension</span>
+                <span>Extension</span>
 
-            <strong th:text="${employee.extension() ?: ''}">
-            </strong>
+                <strong th:text="${employee.extension() ?: ''}">
+                </strong>
 
-        </div>
+            </div>
 
-        <div class="detail-item">
+            <div class="detail-item">
 
-            <span>Job Title</span>
+                <span>Job Title</span>
 
-            <strong th:text="${employee.jobTitle() ?: ''}">
-            </strong>
+                <strong th:text="${employee.jobTitle() ?: ''}">
+                </strong>
 
-        </div>
+            </div>
 
-        <div class="detail-item">
+            <div class="detail-item">
 
-            <span>Office City</span>
+                <span>Reporting Manager</span>
 
-            <strong th:text="${employee.officeCity() ?: ''}">
-            </strong>
+                <strong th:text="${employee.managerName() ?: ''}">
+                </strong>
 
-        </div>
-
-        <div class="detail-item">
-
-            <span>Office Country</span>
-
-            <strong th:text="${employee.officeCountry() ?: ''}">
-            </strong>
+            </div>
 
         </div>
 
-        <div class="detail-item">
-
-            <span>Reporting Manager</span>
-
-            <strong th:text="${employee.managerName() ?: ''}">
-            </strong>
-
+        <!-- Related Office Information -->
+        <div class="office-section-header">
+            <h2>Office Information</h2>
+            <p>Details of the employee's assigned office.</p>
         </div>
 
-    </div>
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Office City</span>
+                <strong th:text="${employee.officeCity() ?: ''}">
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Country</span>
+                <strong th:text="${employee.officeCountry() ?: ''}">
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Office Phone</span>
+                <strong th:text="${employee.officePhone() ?: ''}">
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Territory</span>
+                <strong th:text="${employee.officeTerritory() ?: ''}">
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Address Line 1</span>
+                <strong th:text="${employee.officeAddressLine1() ?: ''}">
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Address Line 2</span>
+                <strong th:text="${employee.officeAddressLine2() ?: ''}">
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>State</span>
+                <strong th:text="${employee.officeState() ?: ''}">
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Postal Code</span>
+                <strong th:text="${employee.officePostalCode() ?: ''}">
+                </strong>
+            </div>
+
+        </div>
 
         <!-- Actions -->
-<!--        <div class="form-actions">-->
+        <!--        <div class="form-actions">-->
 
-<!--            <a th:href="@{/employees/list}"-->
-<!--               class="btn-secondary">-->
-<!--                Back-->
-<!--            </a>-->
+        <!--            <a th:href="@{/employees/list}"-->
+        <!--               class="btn-secondary">-->
+        <!--                Back-->
+        <!--            </a>-->
 
-<!--            <a class="btn-primary"-->
-<!--               th:href="@{/employees/{id}/edit(id=${employee.employeeNumber()})}">-->
-<!--                Edit Employee-->
-<!--            </a>-->
+        <!--            <a class="btn-primary"-->
+        <!--               th:href="@{/employees/{id}/edit(id=${employee.employeeNumber()})}">-->
+        <!--                Edit Employee-->
+        <!--            </a>-->
 
-<!--        </div>-->
+        <!--        </div>-->
 
     </section>
 
