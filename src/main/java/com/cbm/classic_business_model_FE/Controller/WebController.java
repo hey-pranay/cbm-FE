@@ -12,29 +12,25 @@ public class WebController {
         return "home";
     }
 
-    @GetMapping("/products/list")
-    public String products() {
-        return "product-lines/listings";
-    }
-
-//    @GetMapping("/employees/list")
-//    public String employees() {
-//        return "employees/list";
-//    }
-
-    @GetMapping("/customers/list")
-    public String customers() {
-        return "product-lines/listings";
-    }
 
     @GetMapping("/product-lines/list")
     public String productLines() {
         return "product-lines/listings";
     }
 
-    @GetMapping("/orders/list")
-    public String orders() {
-        return "product-lines/listings";
+    @GetMapping("/product-lines/add")
+    public String addProductLine() {
+        return "product-lines/add";
+    }
+
+    @GetMapping("/product-lines/update")
+    public String updateProductLine() {
+        return "product-lines/update";
+    }
+
+    @GetMapping("/product-lines/details")
+    public String productLineDetails() {
+        return "product-lines/details";
     }
 
 }

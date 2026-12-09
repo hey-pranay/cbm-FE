@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Line Details | Classic Business Model</title>
+
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/product-lines/details.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<main class="details-page">
+
+    <!-- Page Heading -->
+    <section class="page-heading">
+
+        <div>
+            <p class="eyebrow">PRODUCT MANAGEMENT</p>
+            <h1>Product Line Details</h1>
+            <p class="page-description">
+                View product line information and associated products.
+            </p>
+        </div>
+
+        <div class="heading-actions">
+
+            <a th:href="@{/product-lines/list}"
+               class="btn btn-back">
+                ← Back to Listing
+            </a>
+
+            <button type="button"
+                    id="editButton"
+                    class="btn btn-edit">
+                Edit Product Line
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Loading and Error Messages -->
+    <div id="loadingMessage" class="loading-message">
+        Loading product line details...
+    </div>
+
+    <div id="errorMessage" class="error-message"></div>
+
+
+    <div id="detailsContent" hidden>
+
+        <!-- Product Line Information -->
+        <section class="details-card">
+
+            <div class="section-heading">
+                <h2>Product Line Information</h2>
+            </div>
+
+            <div class="product-line-information">
+
+                <div class="information-item">
+                    <span class="information-label">Product Line</span>
+                    <h3 id="productLineName">-</h3>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-label">Text Description</span>
+                    <p id="textDescription">-</p>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-label">HTML Description</span>
+                    <div id="htmlDescription"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Product Line Statistics -->
+        <section class="statistics-section">
+
+            <div class="section-heading">
+                <h2>Product Line Statistics</h2>
+            </div>
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+                    <span class="stat-label">Total Products</span>
+                    <h3 id="totalProducts">-</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Total Quantity in Stock</span>
+                    <h3 id="totalQuantityInStock">-</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Average MSRP</span>
+                    <h3 id="averagePrice">-</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Highest MSRP</span>
+                    <h3 id="highestPrice">-</h3>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Lowest MSRP</span>
+                    <h3 id="lowestPrice">-</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Associated Products -->
+        <section class="products-section">
+
+            <div class="section-heading products-heading">
+                <div>
+                    <h2>Associated Products</h2>
+                    <p>Products belonging to this product line.</p>
+                </div>
+
+                <span id="productCount" class="product-count">
+                    0 Products
+                </span>
+            </div>
+
+            <div id="productsLoading" class="loading-message">
+                Loading associated products...
+            </div>
+
+            <div id="productsError" class="error-message"></div>
+
+            <div id="productsEmpty" class="empty-message" hidden>
+                No products are associated with this product line.
+            </div>
+
+            <div id="productsTableContainer" class="table-container" hidden>
+
+                <table class="products-table">
+
+                    <thead>
+                    <tr>
+                        <th>SR No.</th>
+                        <th>Product Code</th>
+                        <th>Product Name</th>
+                        <th>Scale</th>
+                        <th>Vendor</th>
+                        <th>Buy Price</th>
+                        <th>MSRP</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="productsTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Product Pagination -->
+            <div id="productsPagination" class="pagination" hidden>
+
+                <button type="button"
+                        id="previousPageButton"
+                        class="pagination-button">
+                    Previous
+                </button>
+
+                <span id="pageInfo">Page 1 of 1</span>
+
+                <button type="button"
+                        id="nextPageButton"
+                        class="pagination-button">
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:inline="javascript">
+    const BASE_URL = [[${@environment.getProperty('backend.api.base-url')}]];
+</script>
+
+<script th:src="@{/js/product-lines/details.js}"></script>
+
+</body>
+</html>
