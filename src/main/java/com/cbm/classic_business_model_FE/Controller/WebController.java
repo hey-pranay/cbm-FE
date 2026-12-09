@@ -21,19 +21,13 @@ public class WebController {
 //        return "employees/list";
 //    }
 
-    @GetMapping("/customers/list")
-    public String customers() {
-        return "customers/list";
-    }
-
     @GetMapping("/product-lines/list")
     public String productLines() {
         return "product-lines/list";
     }
 
-    // Handled by OrdersController (@RequestMapping("/orders") + @GetMapping({"", "/list"}))
-    // @GetMapping("/orders/list")
-    // public String orders() {
-    //     return "orders/list";
-    // }
+    @GetMapping("/orders/list")
+    public String orders() {
+        return "orders/list";
+    }
 }

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Customer | Classic Business Model</title>
+    <link rel="stylesheet" th:href="@{/css/customer.css}">
+</head>
+
+<body>
+
+<header class="customer-topbar">
+    <div class="wrap">
+        <a class="brand" th:href="@{/}">
+            Classic Business Model
+        </a>
+        <span>Customer Management</span>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <nav class="breadcrumb">
+        <a th:href="@{/}">Home</a>
+        /
+        <a th:href="@{/customers/list}">Customers</a>
+        / Edit Customer
+    </nav>
+
+    <section class="page-header">
+
+        <div>
+            <span class="section-kicker">CUSTOMER MANAGEMENT</span>
+
+            <h1>Edit Customer</h1>
+
+            <p th:text="${'Update information for ' + customer.customerName()}">
+            </p>
+        </div>
+
+        <a class="btn-view"
+           th:href="@{/customers/list}">
+            Back to Customers
+        </a>
+
+    </section>
+
+    <div class="error-message"
+         th:if="${error != null}"
+         th:text="${error}">
+    </div>
+
+    <form th:action="@{/customers/{id}/edit(id=${customer.customerNumber()})}"
+          th:object="${customer}"
+          method="post"
+          class="customer-form">
+
+        <section class="details-card">
+
+            <h2>Customer Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="customerNumber">
+                        Customer Number
+                    </label>
+
+                    <input type="number"
+                           th:field="*{customerNumber}"
+                           readonly>
+
+                    <small>
+                        Customer number cannot be changed.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerName">
+                        Customer Name <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           th:field="*{customerName}"
+                           maxlength="50"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number <span class="required">*</span>
+                    </label>
+
+                    <input type="tel"
+                           th:field="*{phone}"
+                           maxlength="50"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactFirstName">
+                        Contact First Name <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           th:field="*{contactFirstName}"
+                           maxlength="50"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactLastName">
+                        Contact Last Name <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           th:field="*{contactLastName}"
+                           maxlength="50"
+                           required>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="details-card">
+
+            <h2>Address Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="addressLine1">
+                        Address Line 1 <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           th:field="*{addressLine1}"
+                           maxlength="50"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="addressLine2">
+                        Address Line 2
+                    </label>
+
+                    <input type="text"
+                           th:field="*{addressLine2}"
+                           maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="city">
+                        City <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           th:field="*{city}"
+                           maxlength="50"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="state">
+                        State
+                    </label>
+
+                    <input type="text"
+                           th:field="*{state}"
+                           maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="postalCode">
+                        Postal Code
+                    </label>
+
+                    <input type="text"
+                           th:field="*{postalCode}"
+                           maxlength="15">
+                </div>
+
+                <div class="form-group">
+                    <label for="country">
+                        Country <span class="required">*</span>
+                    </label>
+
+                    <input type="text"
+                           th:field="*{country}"
+                           maxlength="50"
+                           required>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="details-card">
+
+            <h2>Business Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="salesRepEmployeeNumber">
+                        Sales Representative Number
+                    </label>
+
+                    <input type="number"
+                           th:field="*{salesRepEmployeeNumber}"
+                           min="1"
+                           max="2147483647">
+
+                    <small>
+                        Leave empty if no representative is assigned.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="creditLimit">
+                        Credit Limit
+                    </label>
+
+                    <input type="number"
+                           th:field="*{creditLimit}"
+                           min="0"
+                           max="99999999.99"
+                           step="0.01">
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="form-actions">
+
+            <span class="form-note">
+                Fields marked with * are required.
+            </span>
+
+            <div class="actions">
+
+                <a class="page-btn"
+                   th:href="@{/customers/{id}/view(id=${customer.customerNumber()})}">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn-primary">
+                    Update Customer
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <footer>
+        Classic Business Model | Customer Management
+    </footer>
+
+</main>
+
+</body>
+</html>
