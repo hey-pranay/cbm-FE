@@ -1,34 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>ClassicBusinessModel</title>
+    <title>Product Lines</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/products.css}">
+    <link rel="stylesheet" th:href="@{/css/products.css}">
 
-    <script th:src="@{/js/product-lines.js}" defer></script>
+    <script defer th:src="@{/js/product-lines.js}"></script>
+
 </head>
 
 <body>
 
 <header class="navbar">
-    <div class="brand">ClassicBusinessModel</div>
 
-    <a class="secondary-btn" th:href="@{/}">
-        Back to Home
-    </a>
+    <div class="brand">
+        Classic Business Model
+    </div>
+
+    <div class="module-name">
+        Product Management
+    </div>
+
 </header>
 
 <main class="container">
 
-    <h1>productlines</h1>
+    <div class="product-page-header">
 
-    <div id="message" role="status"></div>
+        <div>
+            <h1>Product Lines</h1>
+        </div>
+
+        <div class="product-page-actions">
+
+            <a th:href="@{/}" class="secondary-btn">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="message" class="message"></div>
 
     <div class="table-card">
 
@@ -37,18 +58,22 @@
             <table>
 
                 <thead>
+
                 <tr>
                     <th>productLine</th>
                     <th>textDescription</th>
                 </tr>
+
                 </thead>
 
                 <tbody id="productLineTable">
+
                 <tr>
                     <td colspan="2">
-                        Loading...
+                        Loading product lines...
                     </td>
                 </tr>
+
                 </tbody>
 
             </table>
