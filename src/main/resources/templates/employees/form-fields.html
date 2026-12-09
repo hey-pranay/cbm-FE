@@ -66,12 +66,18 @@
             <span class="required">*</span>
         </label>
 
-        <input type="text"
-               id="jobTitle"
-               th:field="*{jobTitle}"
-               maxlength="50"
-               placeholder="Enter job title"
-               required>
+        <select id="jobTitle" th:field="*{jobTitle}" required>
+
+            <option value="">Select Job Title</option>
+            <option value="President">President</option>
+            <option value="VP Sales">VP Sales</option>
+            <option value="VP Marketing">VP Marketing</option>
+            <option value="Sales Manager (APAC)">Sales Manager (APAC)</option>
+            <option value="Sales Manager (EMEA)">Sales Manager (EMEA)</option>
+            <option value="Sales Manager (NA)">Sales Manager (NA)</option>
+            <option value="Sales Rep">Sales Rep</option>
+
+        </select>
 
     </div>
 
