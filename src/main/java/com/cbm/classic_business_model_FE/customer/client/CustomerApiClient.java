@@ -3,6 +3,7 @@ package com.cbm.classic_business_model_FE.customer.client;
 import com.cbm.classic_business_model_FE.customer.dto.CustomerDto;
 import com.cbm.classic_business_model_FE.customer.dto.CustomerPageDto;
 import com.cbm.classic_business_model_FE.customer.dto.PaymentDto;
+import com.cbm.classic_business_model_FE.customer.dto.SalesRepresentativeDto;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
@@ -26,10 +27,7 @@ public class CustomerApiClient {
     public CustomerPageDto getCustomers(int page) {
 
         return restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .path("/api/customers")
-                        .queryParam("page", page)
-                        .build())
+                .uri("/api/customers?page={page}", page)
                 .retrieve()
                 .body(CustomerPageDto.class);
     }
@@ -93,5 +91,14 @@ public class CustomerApiClient {
                 .uri("/api/customers/{id}/payments", id)
                 .retrieve()
                 .body(new ParameterizedTypeReference<List<PaymentDto>>() {});
+    }
+
+    public List<SalesRepresentativeDto> getSalesRepresentatives() {
+
+        return restClient.get()
+                .uri("/api/customers/representatives")
+                .retrieve()
+                .body(new ParameterizedTypeReference<
+                        List<SalesRepresentativeDto>>() {});
     }
 }

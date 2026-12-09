@@ -7,6 +7,7 @@ import com.cbm.classic_business_model_FE.customer.dto.PaymentDto;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
@@ -15,6 +16,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 @Controller
 @RequestMapping("/customers")
@@ -111,13 +113,11 @@ public class CustomerController {
 
                     .filter(customer ->
                             selectedCountry.isBlank()
-                                    || selectedCountry.equalsIgnoreCase(
-                                    customer.country()))
+                                    || containsIgnoreCase(customer.country(), selectedCountry))
 
                     .filter(customer ->
                             selectedCity.isBlank()
-                                    || selectedCity.equalsIgnoreCase(
-                                    customer.city()))
+                                    || containsIgnoreCase(customer.city(), selectedCity))
 
                     .sorted(Comparator.comparing(
                             CustomerDto::customerNumber))
@@ -225,14 +225,22 @@ public class CustomerController {
                         null
                 ));
 
+        loadRepresentatives(model);
         return "customers/add";
     }
 
     @PostMapping("/add")
     public String createCustomer(
             @ModelAttribute("customer") CustomerDto customer,
+            BindingResult bindingResult,
             Model model,
             RedirectAttributes redirectAttributes) {
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("error", "Invalid customer details. Please check your input.");
+            loadRepresentatives(model);
+            return "customers/add";
+        }
 
         try {
 
@@ -250,6 +258,7 @@ public class CustomerController {
 
             model.addAttribute("error", getErrorMessage(e));
 
+            loadRepresentatives(model);
             return "customers/add";
         }
     }
@@ -267,6 +276,7 @@ public class CustomerController {
 
             model.addAttribute("customer", customer);
 
+            loadRepresentatives(model);
             return "customers/edit";
 
         } catch (RestClientException e) {
@@ -282,8 +292,15 @@ public class CustomerController {
     public String updateCustomer(
             @PathVariable("id") Integer id,
             @ModelAttribute("customer") CustomerDto customer,
+            BindingResult bindingResult,
             Model model,
             RedirectAttributes redirectAttributes) {
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("error", "Invalid customer details. Please check your input.");
+            loadRepresentatives(model);
+            return "customers/edit";
+        }
 
         try {
 
@@ -301,6 +318,7 @@ public class CustomerController {
 
             model.addAttribute("error", getErrorMessage(e));
 
+            loadRepresentatives(model);
             return "customers/edit";
         }
     }
@@ -340,6 +358,24 @@ public class CustomerController {
 
             return "redirect:/customers/list";
         }
+    }
+
+    private void loadRepresentatives(Model model) {
+        try {
+            model.addAttribute("representatives",
+                    customerApiClient.getSalesRepresentatives());
+            model.addAttribute("representativesUnavailable", false);
+        } catch (RestClientException e) {
+            model.addAttribute("representatives", List.of());
+            model.addAttribute("representativesUnavailable", true);
+            model.addAttribute("representativeError",
+                    "Unable to load employees. Please reload the form before submitting.");
+        }
+    }
+
+    private boolean containsIgnoreCase(String value, String search) {
+        return value != null && value.toLowerCase(Locale.ROOT)
+                .contains(search.toLowerCase(Locale.ROOT));
     }
 
     private String getErrorMessage(RestClientException exception) {
