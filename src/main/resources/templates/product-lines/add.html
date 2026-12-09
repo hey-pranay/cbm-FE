@@ -7,21 +7,18 @@
 
     <title>Add Product Line | Classic Business Model</title>
 
-    <link rel="stylesheet"
-          th:href="@{/css/common/layout.css}">
-
-    <link rel="stylesheet"
-          th:href="@{/css/product-lines/add.css}">
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
+    <link rel="stylesheet" th:href="@{/css/product-lines/add.css}">
 </head>
 <body>
 
-<div th:replace="~{fragments/header :: siteHeader}"></div>
-
+<div th:replace="~{fragments/header :: siteHeader('Product Line Module')}"></div>
+<div th:replace="~{fragments/breadcrumb :: siteBreadcrumb('Product Lines', '/product-lines/list', 'Add Product Line')}"></div>
 <main class="add-product-line-page">
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">PRODUCT MANAGEMENT</p>
             <h1>Add Product Line</h1>
             <p class="page-description">
                 Create a new product line for your business.
@@ -29,7 +26,7 @@
         </div>
 
         <a th:href="@{/product-lines/list}" class="btn btn-back">
-            ← Back to Listing
+            Back
         </a>
     </section>
 

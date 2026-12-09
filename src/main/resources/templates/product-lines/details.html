@@ -9,37 +9,33 @@
     <title>Product Line Details | Classic Business Model</title>
 
     <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
+
     <link rel="stylesheet" th:href="@{/css/product-lines/details.css}">
+
 </head>
 
 <body>
 
-<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div th:replace="~{fragments/header :: siteHeader('Product Line Module')}"></div>
+<div th:replace="~{fragments/breadcrumb :: siteBreadcrumb('Product Lines', '/product-lines/list', 'View Product Line')}"></div>
 
 <main class="details-page">
 
     <!-- Page Heading -->
     <section class="page-heading">
 
-        <div>
-            <p class="eyebrow">PRODUCT MANAGEMENT</p>
-            <h1>Product Line Details</h1>
-            <p class="page-description">
-                View product line information and associated products.
-            </p>
-        </div>
-
         <div class="heading-actions">
 
             <a th:href="@{/product-lines/list}"
-               class="btn btn-back">
-                ← Back to Listing
+               class="btn btn-back">Back
             </a>
 
             <button type="button"
                     id="editButton"
                     class="btn btn-edit">
-                Edit Product Line
+                Edit
             </button>
 
         </div>

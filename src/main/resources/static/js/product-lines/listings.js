@@ -192,7 +192,7 @@ function displayProductLines(result) {
         const detailsLink = document.createElement("a");
 
         detailsLink.className = "open-link";
-        detailsLink.textContent = "View Details";
+        detailsLink.textContent = "View";
 
         detailsLink.href =
             "/product-lines/details?productLine=" +

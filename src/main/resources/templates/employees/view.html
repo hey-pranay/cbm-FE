@@ -11,6 +11,9 @@
 
     <title>Employee Details | Classic Business Model</title>
 
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
+
     <link rel="stylesheet"
           th:href="@{/css/employee.css}">
 
@@ -18,36 +21,10 @@
 
 <body>
 
-<header class="employee-topbar">
-
-    <div class="wrap">
-
-        <a th:href="@{/}" class="brand">
-            Classic Business Model
-        </a>
-
-        <span>Employee Management</span>
-
-    </div>
-
-</header>
+<div th:replace="~{fragments/header :: siteHeader('Employees Module')}"></div>
+<div th:replace="~{fragments/breadcrumb :: siteBreadcrumb('Employees', '/employees/list', 'View Employee')}"></div>
 
 <main class="wrap">
-
-    <!-- Breadcrumb -->
-    <div class="breadcrumb">
-
-        <a th:href="@{/}">Home</a>
-
-        /
-
-        <a th:href="@{/employees/list}">
-            Employees
-        </a>
-
-        / Employee Details
-
-    </div>
 
     <!-- Page Header -->
     <section class="page-header">
@@ -68,7 +45,7 @@
 
         <a class="btn-secondary"
            th:href="@{/employees/list}">
-            ← Back to Employees
+            Back
         </a>
 
     </section>
@@ -235,11 +212,11 @@
 
     </section>
 
-    <footer>
-        Classic Business Model | Employee Management
-    </footer>
 
 </main>
+
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
 
 </body>
 </html>

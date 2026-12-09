@@ -12,6 +12,9 @@
     <title>Product Lines</title>
 
     <link rel="stylesheet" th:href="@{/css/products.css}">
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
+
 
     <script defer th:src="@{/js/product-lines.js}"></script>
 
@@ -19,17 +22,10 @@
 
 <body>
 
-<header class="navbar">
+<div th:replace="~{fragments/header :: siteHeader('Product Module')}"></div>
+<div th:replace="~{fragments/breadcrumb :: siteBreadcrumb('Product', '/products/list', 'Product Line')}"></div>
 
-    <div class="brand">
-        Classic Business Model
-    </div>
 
-    <div class="module-name">
-        Product Management
-    </div>
-
-</header>
 
 <main class="container">
 
@@ -41,8 +37,8 @@
 
         <div class="product-page-actions">
 
-            <a th:href="@{/}" class="secondary-btn">
-                Back to Home
+            <a th:href="@{/products/list}" class="secondary-btn">
+                Back
             </a>
 
         </div>
@@ -60,8 +56,8 @@
                 <thead>
 
                 <tr>
-                    <th>productLine</th>
-                    <th>textDescription</th>
+                    <th>ProductLine</th>
+                    <th>Text Description</th>
                 </tr>
 
                 </thead>

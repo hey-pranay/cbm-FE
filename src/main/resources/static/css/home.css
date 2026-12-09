@@ -15,7 +15,7 @@ body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: Inter, 'Segoe UI', Arial, sans-serif;
+
     -webkit-font-smoothing: antialiased
 }
 
@@ -181,7 +181,8 @@ body {
 }
 
 .modules {
-    margin-top: 34px
+    margin-top: 34px;
+    margin-bottom: 34px
 }
 
 .section-head {
@@ -271,6 +272,11 @@ body {
     object-fit: cover;
     display: block;
     transition: transform .25s
+}
+
+
+.portrait.pranay img {
+    object-position: center 20%;
 }
 
 .card:hover img {

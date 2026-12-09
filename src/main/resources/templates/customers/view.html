@@ -5,28 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Details | Classic Business Model</title>
     <link rel="stylesheet" th:href="@{/css/customer.css}">
+
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
+
+
 </head>
 
 <body>
-
-<header class="customer-topbar">
-    <div class="wrap">
-        <a class="brand" th:href="@{/}">
-            Classic Business Model
-        </a>
-        <span>Customer Management</span>
-    </div>
-</header>
+<div th:replace="~{fragments/header :: siteHeader('Customers Module')}"></div>
+<div th:replace="~{fragments/breadcrumb :: siteBreadcrumb('Customers', '/customers/list', 'View Customers')}"></div>
 
 <main class="wrap">
-
-    <nav class="breadcrumb">
-        <a th:href="@{/}">Home</a>
-        /
-        <a th:href="@{/customers/list}">Customers</a>
-        / Customer Details
-    </nav>
-
     <section class="page-header">
         <div>
             <span class="section-kicker">CUSTOMER DETAILS</span>
@@ -40,7 +30,7 @@
 
         <div class="actions">
             <a class="btn-view" th:href="@{/customers/list}">
-                Back to Customers
+                Back
             </a>
 
             <a class="btn-primary"
@@ -172,11 +162,11 @@
 
     </div>
 
-    <footer>
-        Classic Business Model | Customer Management
-    </footer>
 
 </main>
+
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
 
 </body>
 </html>

@@ -1,40 +1,36 @@
 
-<!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-
-<body>
-
-<header th:fragment="siteHeader" class="topbar">
-
-    <div class="topbar-inner wrap">
+<header class="topbar" th:fragment="siteHeader(moduleName)">
+    <div class="topbar-inner">
 
         <!-- Brand -->
-        <a th:href="@{/}" class="brand">
+        <a class="brand"
+           th:href="@{/}"
+           aria-label="Classic Business Model home">
 
-            <span class="brand-mark">C</span>
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 25V17h5v8M13.5 25V11h5v14M22 25V5h5v20M4 27h24"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+            </span>
 
-            <span>CLASSIC BUSINESS MODEL</span>
+            <span>
+                <strong>Classic Business Model</strong>
+                <small>BUSINESS MANAGEMENT SYSTEM</small>
+            </span>
 
         </a>
 
-        <!-- Navigation -->
-        <nav class="main-nav" aria-label="Main navigation">
-
-            <a th:href="@{/}" class="nav-link">
-                Home
-            </a>
-
-            <span class="nav-divider">/</span>
-
-            <span class="nav-label">
-                Product Lines
-            </span>
-
-        </nav>
+        <!-- Module Name -->
+        <div class="module-name"
+             th:if="${moduleName != null and !#strings.isEmpty(moduleName)}"
+             th:text="${moduleName}">
+        </div>
 
     </div>
-
 </header>
-
-</body>
-</html>

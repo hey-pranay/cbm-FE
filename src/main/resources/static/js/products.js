@@ -195,8 +195,8 @@ function showTableMessage(text) {
 
 function updatePagination() {
 
-    document.getElementById("pageNumber").textContent =
-        currentPage + 1;
+    document.getElementById("pageInfo").textContent =
+        "Page " + (currentPage + 1) + " of " + totalPages;
 
     document.getElementById("prevBtn").disabled =
         currentPage === 0;
@@ -482,5 +482,10 @@ productForm.addEventListener("submit", async event => {
         saveButton.disabled = false;
     }
 });
+// Pagination button event listeners
+document.getElementById("prevBtn").addEventListener("click", previousPage);
 
+document.getElementById("nextBtn").addEventListener("click", nextPage);
+
+// Load products initially
 loadProducts();

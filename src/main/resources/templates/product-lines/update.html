@@ -6,19 +6,25 @@
 
     <title>Update Product Line | Classic Business Model</title>
 
+
     <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
+
     <link rel="stylesheet" th:href="@{/css/product-lines/add.css}">
     <link rel="stylesheet" th:href="@{/css/product-lines/update.css}">
+
 </head>
 <body>
 
-<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div th:replace="~{fragments/header :: siteHeader('Product Line Module')}"></div>
+<div th:replace="~{fragments/breadcrumb :: siteBreadcrumb('Product Lines', '/product-lines/list', 'Update Product Line')}"></div>
 
 <main class="add-product-line-page">
 
     <section class="page-heading">
         <div>
-            <p class="eyebrow">PRODUCT MANAGEMENT</p>
+
             <h1>Update Product Line</h1>
             <p class="page-description">
                 Modify the details of an existing product line.
@@ -26,7 +32,7 @@
         </div>
 
         <a th:href="@{/product-lines/list}" class="btn btn-back">
-            ← Back to Listing
+           Back
         </a>
     </section>
 

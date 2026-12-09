@@ -1,0 +1,19 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --font-primary: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+    font-family: var(--font-primary);
+}
+
+html,
+body,
+button,
+input,
+textarea,
+select {
+    font-family: var(--font-primary);
+}

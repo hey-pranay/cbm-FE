@@ -6,16 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Details | Classic Business Model</title>
     <link rel="stylesheet" th:href="@{/css/orders.css}">
+
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
+
+
 </head>
 
 <body>
 
-<header class="orders-topbar">
-    <div class="wrap">
-        <a th:href="@{/}" class="brand">Classic Business Model</a>
-        <span>PAGE 02 Order Details Management</span>
-    </div>
-</header>
+<div th:replace="~{fragments/header :: siteHeader('Orders Module')}"></div>
+
 
 <main class="wrap">
 
@@ -164,8 +165,10 @@
 
     </section>
 
-    <footer>Classic Business Model | Order Details Management</footer>
 </main>
+
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
 
 <script th:src="@{/js/Orders.js}"></script>
 

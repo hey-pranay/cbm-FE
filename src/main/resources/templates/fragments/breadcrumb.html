@@ -1,0 +1,15 @@
+<nav class="breadcrumb"
+     th:fragment="siteBreadcrumb(parentName, parentUrl, currentPage)">
+
+    <a th:href="@{/}">Home</a>
+
+    <span class="breadcrumb-separator">/</span>
+
+    <th:block th:if="${parentName != null}">
+        <a th:href="${parentUrl}" th:text="${parentName}"></a>
+        <span class="breadcrumb-separator">/</span>
+    </th:block>
+
+    <span class="breadcrumb-current" th:text="${currentPage}"></span>
+
+</nav>

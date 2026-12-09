@@ -8,11 +8,9 @@
 
     <title>Product Lines | Classic Business Model</title>
 
-    <!-- Shared styles first -->
     <link rel="stylesheet" th:href="@{/css/common/layout.css}">
-
-    <!-- Page-specific styles -->
     <link rel="stylesheet" th:href="@{/css/product-lines/listings.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
 
     <!-- Backend API base URL -->
     <script th:inline="javascript">
@@ -23,8 +21,9 @@
 
 <body class="product-lines-page">
 
-<!-- Shared Header -->
-<div th:replace="~{fragments/header :: siteHeader}"></div>
+<div th:replace="~{fragments/header :: siteHeader('Product Line Module')}"></div>
+
+<div th:replace="~{fragments/breadcrumb :: siteBreadcrumb(null, null, 'Product Lines')}"></div>
 
 <main class="page-container">
     <div class="wrap">
@@ -109,8 +108,8 @@
                         <label for="sortSelect">Sort by</label>
 
                         <select id="sortSelect">
-                            <option value="asc">Name: A to Z</option>
-                            <option value="desc">Name: Z to A</option>
+                            <option value="asc">A to Z</option>
+                            <option value="desc">Z to A</option>
                         </select>
                     </div>
 
@@ -232,7 +231,6 @@
     </div>
 </main>
 
-<!-- Shared Footer -->
 <div th:replace="~{fragments/footer :: siteFooter}"></div>
 
 <script th:src="@{/js/product-lines/listings.js}"></script>

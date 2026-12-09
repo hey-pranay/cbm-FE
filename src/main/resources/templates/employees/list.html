@@ -9,33 +9,19 @@
 
     <title>Employees | Classic Business Model</title>
 
+    <link rel="stylesheet" th:href="@{/css/common/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/common/font.css}">
+
     <link rel="stylesheet"
           th:href="@{/css/employee.css}">
 </head>
 
 <body>
 
-<header class="employee-topbar">
-
-    <div class="wrap">
-
-        <a th:href="@{/}" class="brand">
-            Classic Business Model
-        </a>
-
-        <span>Employee Management</span>
-
-    </div>
-
-</header>
+<div th:replace="~{fragments/header :: siteHeader('Employees  Module')}"></div>
+<div th:replace="~{fragments/breadcrumb :: siteBreadcrumb(null, null, 'Employees')}"></div>
 
 <main class="wrap">
-
-    <div class="breadcrumb">
-        <a th:href="@{/}">Home</a>
-        / Employees
-    </div>
-
     <section class="page-header">
 
         <div>
@@ -75,7 +61,7 @@
 
             </div>
 
-<!--            //change-->
+            <!--            //change-->
             <form class="search-form"
                   th:action="@{/employees/list}"
                   method="get">
@@ -248,11 +234,10 @@
 
     </section>
 
-    <footer>
-        Classic Business Model | Employee Management
-    </footer>
+
 
 </main>
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
 
 <!--//javaScript connected-->
 <script th:src="@{/js/employee.js}"></script>
