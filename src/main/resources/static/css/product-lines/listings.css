@@ -1,0 +1,791 @@
+
+/* ==========================================
+   PRODUCT LINES - PAGE STYLES
+========================================== */
+
+:root {
+    --ink: #172e3c;
+    --muted: #62717a;
+    --teal: #146e61;
+    --teal-dark: #10594f;
+    --line: #dce3e3;
+    --paper: #f5f7f6;
+    --white: #ffffff;
+    --danger: #b42318;
+    --danger-bg: #fff1f0;
+}
+
+
+/* ==========================================
+   BASE STYLES
+========================================== */
+
+.product-lines-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.product-lines-page *,
+.product-lines-page *::before,
+.product-lines-page *::after {
+    box-sizing: border-box;
+}
+
+.product-lines-page .hidden {
+    display: none !important;
+}
+
+.product-lines-page .page-container {
+    width: 100%;
+    min-height: 70vh;
+    padding: 48px 24px 64px;
+}
+
+.product-lines-page .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   PAGE INTRODUCTION
+========================================== */
+
+.product-lines-page .page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 52px;
+}
+
+.product-lines-page .page-intro-content {
+    max-width: 700px;
+}
+
+.product-lines-page .section-kicker {
+    margin: 0 0 12px;
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.product-lines-page .page-intro h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 750;
+    letter-spacing: -1.4px;
+}
+
+.product-lines-page .page-description {
+    max-width: 620px;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   TOTAL COUNT
+========================================== */
+
+.product-lines-page .total-count-card {
+    min-width: 190px;
+    padding: 22px 26px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(23, 46, 60, 0.04);
+}
+
+.product-lines-page .count-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.product-lines-page .total-count-card strong {
+    color: var(--teal);
+    font-size: 32px;
+    font-weight: 750;
+}
+
+
+/* ==========================================
+   LISTING SECTION
+========================================== */
+
+.product-lines-page .listing-section {
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(23, 46, 60, 0.045);
+}
+
+.product-lines-page .section-heading {
+    margin-bottom: 26px;
+}
+
+.product-lines-page .section-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.product-lines-page .section-heading p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   TOOLBAR
+========================================== */
+
+.product-lines-page .listing-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.product-lines-page .search-box {
+    display: flex;
+    flex: 1;
+    max-width: 520px;
+    gap: 10px;
+}
+
+/* Search input wrapper */
+.product-lines-page .search-input-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Input spacing for clear icon */
+.product-lines-page .search-input-wrapper input {
+    width: 100%;
+    padding-right: 38px;
+}
+
+/* Clear icon inside input */
+.product-lines-page .clear-search-button {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    color: var(--muted);
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.product-lines-page .clear-search-button:hover {
+    background: var(--paper);
+    color: var(--teal);
+}
+
+.product-lines-page .clear-search-button[hidden] {
+    display: none;
+}
+
+.product-lines-page .search-box input,
+.product-lines-page .filter-group select {
+    height: 44px;
+    padding: 0 13px;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    outline: none;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-lines-page .search-box input {
+    width: 100%;
+    min-width: 0;
+}
+
+.product-lines-page .search-box input::placeholder {
+    color: #98a4a8;
+}
+
+.product-lines-page .search-box input:focus,
+.product-lines-page .filter-group select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(20, 110, 97, 0.1);
+}
+
+.product-lines-page .listing-filters {
+    display: flex;
+    align-items: end;
+    gap: 14px;
+}
+
+.product-lines-page .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.product-lines-page .filter-group label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.product-lines-page .filter-group select {
+    min-width: 135px;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.product-lines-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 19px;
+    color: var(--white);
+    background: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.product-lines-page .btn:hover:not(:disabled) {
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
+}
+
+.product-lines-page .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.product-lines-page .btn-outline {
+    color: var(--teal);
+    background: var(--white);
+    border-color: var(--line);
+}
+
+.product-lines-page .btn-outline:hover:not(:disabled) {
+    color: var(--white);
+    background: var(--teal);
+    border-color: var(--teal);
+}
+
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.product-lines-page .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.product-lines-page .product-lines-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.product-lines-page .product-lines-table thead {
+    background: #f1f6f5;
+}
+
+.product-lines-page .product-lines-table th {
+    padding: 16px 18px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+
+.product-lines-page .product-lines-table td {
+    padding: 17px 18px;
+    color: var(--muted);
+    border-bottom: 1px solid #edf0f0;
+    font-size: 13px;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+.product-lines-page .product-lines-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.product-lines-page .product-lines-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.product-lines-page .product-lines-table tbody tr:hover {
+    background: #f8fbfa;
+}
+
+.product-lines-page .product-lines-table .serial-number {
+    width: 75px;
+    color: var(--muted);
+    font-weight: 650;
+}
+
+.product-lines-page .product-lines-table .product-line-name {
+    color: var(--ink);
+    font-weight: 750;
+}
+
+.product-lines-page .product-lines-table .description-cell {
+    max-width: 430px;
+}
+
+.product-lines-page .product-lines-table .action-cell {
+    white-space: nowrap;
+}
+
+.product-lines-page .open-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.product-lines-page .open-link:hover {
+    color: var(--teal-dark);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   PAGINATION
+========================================== */
+
+.product-lines-page .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 26px;
+}
+
+.product-lines-page .pagination span {
+    min-width: 105px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 650;
+    text-align: center;
+}
+
+
+/* ==========================================
+   MESSAGE STATES
+========================================== */
+
+.product-lines-page .message {
+    padding: 38px 20px;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.product-lines-page .loading-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.product-lines-page .loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #dce8e5;
+    border-top-color: var(--teal);
+    border-radius: 50%;
+    animation: product-lines-spin 0.75s linear infinite;
+}
+
+@keyframes product-lines-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.product-lines-page .error-state {
+    color: var(--danger);
+    background: var(--danger-bg);
+    border: 1px solid #ffd5d2;
+    font-size: 14px;
+}
+
+.product-lines-page .empty-state {
+    background: #f8faf9;
+    border: 1px dashed var(--line);
+}
+
+.product-lines-page .empty-state h3 {
+    margin: 0 0 9px;
+    color: var(--ink);
+    font-size: 18px;
+}
+
+.product-lines-page .empty-state p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .product-lines-page .page-intro {
+        align-items: flex-start;
+    }
+
+    .product-lines-page .listing-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .product-lines-page .search-box {
+        max-width: none;
+    }
+
+    .product-lines-page .listing-filters {
+        justify-content: flex-start;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .product-lines-page .page-container {
+        padding: 30px 15px 45px;
+    }
+
+    .product-lines-page .page-intro {
+        flex-direction: column;
+        gap: 22px;
+        margin-bottom: 32px;
+    }
+
+    .product-lines-page .total-count-card {
+        width: 100%;
+        min-width: 0;
+        padding: 16px 20px;
+    }
+
+    .product-lines-page .total-count-card strong {
+        font-size: 27px;
+    }
+
+    .product-lines-page .listing-section {
+        padding: 20px 15px;
+    }
+
+    .product-lines-page .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .product-lines-page .search-box {
+        flex-direction: column;
+    }
+
+    .product-lines-page .search-box .btn {
+        width: 100%;
+    }
+
+    .product-lines-page .listing-filters {
+        width: 100%;
+    }
+
+    .product-lines-page .filter-group {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .product-lines-page .filter-group select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .product-lines-page .pagination {
+        gap: 10px;
+    }
+
+    .product-lines-page .pagination .btn {
+        padding: 0 12px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .product-lines-page .pagination {
+        flex-wrap: wrap;
+    }
+
+}
+
+.clear-search-button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--muted);
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.clear-search-button:hover {
+    background: var(--paper);
+    color: var(--teal);
+    border-color: var(--teal);
+}
+
+.clear-search-button[hidden] {
+    display: none;
+}
+
+
+/* ==========================================
+   LISTING HEADING AND ADD BUTTON
+========================================== */
+
+.product-lines-page .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.product-lines-page .btn {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.product-lines-page .btn-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 18px;
+
+    color: var(--white);
+    background: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.product-lines-page .btn-add span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.product-lines-page .btn-add:hover {
+    color: var(--white);
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
+    box-shadow: 0 4px 12px rgba(20, 110, 97, 0.16);
+    transform: translateY(-1px);
+}
+
+
+/* ==========================================
+   SEARCH INPUT AND SEARCH BUTTON
+========================================== */
+
+.product-lines-page .search-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    padding: 0 40px 0 13px;
+}
+
+.product-lines-page .btn-search {
+    min-width: 100px;
+    min-height: 44px;
+    padding: 0 20px;
+
+    color: var(--white);
+    background: var(--teal);
+    border: 1px solid var(--teal);
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.product-lines-page .btn-search:hover {
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
+    box-shadow: 0 3px 10px rgba(20, 110, 97, 0.15);
+}
+
+.product-lines-page .btn-search:focus-visible,
+.product-lines-page .btn-add:focus-visible,
+.product-lines-page .edit-link:focus-visible,
+.product-lines-page .open-link:focus-visible {
+    outline: 3px solid rgba(20, 110, 97, 0.25);
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   TABLE ACTIONS
+========================================== */
+
+.product-lines-page .action-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.product-lines-page .open-link,
+.product-lines-page .edit-link {
+    display: inline-flex;
+    align-items: center;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
+}
+
+.product-lines-page .open-link {
+    color: var(--teal);
+}
+
+.product-lines-page .open-link:hover {
+    color: var(--teal-dark);
+    text-decoration: underline;
+}
+
+.product-lines-page .edit-link {
+    color: #365b78;
+}
+
+.product-lines-page .edit-link:hover {
+    color: var(--ink);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   EMPTY STATE ADD BUTTON
+========================================== */
+
+.product-lines-page .empty-add-button {
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   RESPONSIVE ADJUSTMENTS
+========================================== */
+
+@media (max-width: 650px) {
+
+    .product-lines-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .product-lines-page .section-heading .btn-add {
+        width: 100%;
+    }
+
+    .product-lines-page .search-box {
+        flex-direction: row;
+    }
+
+    .product-lines-page .search-box .btn-search {
+        min-width: 90px;
+        width: auto;
+    }
+
+    .product-lines-page .action-group {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .product-lines-page .search-box {
+        flex-direction: column;
+    }
+
+    .product-lines-page .search-box .btn-search {
+        width: 100%;
+    }
+
+}

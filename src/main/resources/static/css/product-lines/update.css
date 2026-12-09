@@ -1,0 +1,36 @@
+/* =========================================
+   PRODUCT LINES - UPDATE PAGE
+========================================= */
+
+.loading-message {
+    padding: 20px;
+    text-align: center;
+    color: #62717a;
+    font-size: 14px;
+}
+
+#updateProductLineForm[hidden] {
+    display: none;
+}
+
+#updateProductLineForm:not([hidden]) {
+    display: block;
+}
+
+#updateButton {
+    min-width: 145px;
+}
+
+@media (max-width: 768px) {
+
+    #updateButton {
+        width: 100%;
+    }
+}
+
+#productLine[readonly] {
+    background: #f1f4f4;
+    color: #62717a;
+    cursor: not-allowed;
+    border-color: #dce3e3;
+}
