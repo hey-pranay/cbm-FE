@@ -787,3 +787,29 @@ footer {
     }
 }
 
+/* Related Office Information */
+
+.office-section-header {
+    padding: 24px 28px;
+    background: #edf3f0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.office-section-header h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    color: var(--teal);
+}
+
+.office-section-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .office-section-header {
+        padding: 20px;
+    }
+}

@@ -11,6 +11,13 @@ public record EmployeeDetailsDto(
         String officeCity,
         String officeCountry,
         Integer reportsTo,
-        String managerName
+        String managerName,
+
+        String officePhone,
+        String officeAddressLine1,
+        String officeAddressLine2,
+        String officeState,
+        String officePostalCode,
+        String officeTerritory
 ) {
 }
