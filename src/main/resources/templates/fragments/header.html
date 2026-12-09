@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<header th:fragment="siteHeader" class="topbar">
+
+    <div class="topbar-inner wrap">
+
+        <!-- Brand -->
+        <a th:href="@{/}" class="brand">
+
+            <span class="brand-mark">C</span>
+
+            <span>CLASSIC BUSINESS MODEL</span>
+
+        </a>
+
+        <!-- Navigation -->
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a th:href="@{/}" class="nav-link">
+                Home
+            </a>
+
+            <span class="nav-divider">/</span>
+
+            <span class="nav-label">
+                Product Lines
+            </span>
+
+        </nav>
+
+    </div>
+
+</header>
+
+</body>
+</html>

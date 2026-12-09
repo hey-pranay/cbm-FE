@@ -23,11 +23,21 @@ public class WebController {
 
     @GetMapping("/product-lines/list")
     public String productLines() {
-        return "product-lines/list";
+        return "product-lines/listings";
     }
 
-    @GetMapping("/orders/list")
-    public String orders() {
-        return "orders/list";
+    @GetMapping("/product-lines/add")
+    public String addProductLine() {
+        return "product-lines/add";
+    }
+
+    @GetMapping("/product-lines/update")
+    public String updateProductLine() {
+        return "product-lines/update";
+    }
+
+    @GetMapping("/product-lines/details")
+    public String productLineDetails() {
+        return "product-lines/details";
     }
 }
