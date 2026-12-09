@@ -64,7 +64,7 @@ public class EmployeeController {
 
         model.addAttribute("keyword", keyword);
 
-        return "product-lines/listings";
+        return "employees/list";
     }
 
     // Screen 2: Open Add Employee form

@@ -11,7 +11,8 @@ async function loadProductLines() {
             throw new Error("Unable to load product lines.");
         }
 
-        const productLines = await response.json();
+        const result = await response.json();
+        const productLines = result.content;
 
         table.replaceChildren();
         message.textContent = "";
