@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Details | Classic Business Model</title>
+    <link rel="stylesheet" th:href="@{/css/customer.css}">
+</head>
+
+<body>
+
+<header class="customer-topbar">
+    <div class="wrap">
+        <a class="brand" th:href="@{/}">
+            Classic Business Model
+        </a>
+        <span>Customer Management</span>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <nav class="breadcrumb">
+        <a th:href="@{/}">Home</a>
+        /
+        <a th:href="@{/customers/list}">Customers</a>
+        / Customer Details
+    </nav>
+
+    <section class="page-header">
+        <div>
+            <span class="section-kicker">CUSTOMER DETAILS</span>
+
+            <h1 th:text="${customer.customerName()}">
+                Customer Name
+            </h1>
+
+            <p>View complete customer information.</p>
+        </div>
+
+        <div class="actions">
+            <a class="btn-view" th:href="@{/customers/list}">
+                Back to Customers
+            </a>
+
+            <a class="btn-primary"
+               th:href="@{/customers/{id}/edit(id=${customer.customerNumber()})}">
+                Edit Customer
+            </a>
+        </div>
+    </section>
+
+    <div class="success-message"
+         th:if="${success != null}"
+         th:text="${success}">
+    </div>
+
+    <div class="error-message"
+         th:if="${error != null}"
+         th:text="${error}">
+    </div>
+
+    <section class="details-card">
+
+        <h2>Customer Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Customer Number</span>
+                <strong th:text="${customer.customerNumber()}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Customer Name</span>
+                <strong th:text="${customer.customerName()}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Contact First Name</span>
+                <strong th:text="${customer.contactFirstName()}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Contact Last Name</span>
+                <strong th:text="${customer.contactLastName()}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Phone Number</span>
+                <strong th:text="${customer.phone()}"></strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="details-card">
+
+        <h2>Address Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Address Line 1</span>
+                <strong th:text="${customer.addressLine1()}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Address Line 2</span>
+                <strong th:text="${customer.addressLine2() ?: 'Not provided'}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>City</span>
+                <strong th:text="${customer.city()}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>State</span>
+                <strong th:text="${customer.state() ?: 'Not provided'}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Postal Code</span>
+                <strong th:text="${customer.postalCode() ?: 'Not provided'}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Country</span>
+                <strong th:text="${customer.country()}"></strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="details-card">
+
+        <h2>Business Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Sales Representative Number</span>
+                <strong th:text="${customer.salesRepEmployeeNumber() ?: 'Not assigned'}"></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Credit Limit</span>
+                <strong th:text="${customer.creditLimit() == null
+                    ? 'Not provided'
+                    : #numbers.formatDecimal(customer.creditLimit(), 1, 'COMMA', 2, 'POINT')}">
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="details-actions">
+
+        <a class="btn-primary"
+           th:href="@{/customers/{id}/payments(id=${customer.customerNumber()})}">
+            View Payment History
+        </a>
+
+        <a class="page-btn"
+           th:href="@{/customers/list}">
+            Back to Customers
+        </a>
+
+    </div>
+
+    <footer>
+        Classic Business Model | Customer Management
+    </footer>
+
+</main>
+
+</body>
+</html>

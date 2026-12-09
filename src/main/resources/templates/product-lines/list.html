@@ -1,11 +1,88 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Listing page</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Product Lines</title>
+
+    <link rel="stylesheet" th:href="@{/css/products.css}">
+
+    <script defer th:src="@{/js/product-lines.js}"></script>
+
 </head>
+
 <body>
 
-<h1>Productlines Module</h1>
+<header class="navbar">
+
+    <div class="brand">
+        Classic Business Model
+    </div>
+
+    <div class="module-name">
+        Product Management
+    </div>
+
+</header>
+
+<main class="container">
+
+    <div class="product-page-header">
+
+        <div>
+            <h1>Product Lines</h1>
+        </div>
+
+        <div class="product-page-actions">
+
+            <a th:href="@{/}" class="secondary-btn">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="table-card">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                <tr>
+                    <th>productLine</th>
+                    <th>textDescription</th>
+                </tr>
+
+                </thead>
+
+                <tbody id="productLineTable">
+
+                <tr>
+                    <td colspan="2">
+                        Loading product lines...
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
 </body>
 </html>

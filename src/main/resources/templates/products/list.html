@@ -1,11 +1,271 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Listing page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/products.css}">
+    <script defer th:src="@{/js/products.js}"></script>
 </head>
+
 <body>
 
-<h1>Products Module</h1>
+<header class="navbar">
+    <div class="brand">Classic Business Model</div>
+    <div class="module-name">Product Management</div>
+</header>
+
+<main class="container">
+
+    <div class="product-page-header">
+
+        <div>
+            <h1>Product Management</h1>
+            <p class="subtitle" id="selectedCategory"></p>
+        </div>
+
+        <div class="product-page-actions">
+
+            <div class="navigation-buttons">
+                <a th:href="@{/}" class="secondary-btn">
+                    Back to Home
+                </a>
+
+                <a th:href="@{/product-lines}" class="secondary-btn">
+                    Back to Product Lines
+                </a>
+            </div>
+
+            <button type="button"
+                    class="primary-btn"
+                    onclick="openAdd()">
+                + Add Product
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="table-card">
+
+        <div class="toolbar">
+
+            <h2>All Products</h2>
+
+            <input type="text"
+                   id="search"
+                   placeholder="Search products...">
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                <tr>
+                    <th>productCode</th>
+                    <th>productName</th>
+                    <th>productLine</th>
+                    <th>buyPrice</th>
+                    <th>MSRP</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody id="productTable">
+                <tr>
+                    <td colspan="6">Loading products...</td>
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="pagination">
+
+            <button type="button"
+                    id="prevBtn"
+                    class="secondary-btn">
+                Previous
+            </button>
+
+            <span id="pageNumber">Page 1</span>
+
+            <button type="button"
+                    id="nextBtn"
+                    class="secondary-btn">
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- Add and Edit Product Popup -->
+
+<dialog id="productModal">
+
+    <div class="modal-header">
+        <h2 id="modalTitle">Add Product</h2>
+
+        <button type="button"
+                class="close-btn"
+                onclick="closeForm()">
+            &times;
+        </button>
+    </div>
+
+    <form id="productForm">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="productCode">productCode</label>
+                <input type="text"
+                       id="productCode"
+                       name="productCode"
+                       maxlength="15"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="productName">productName</label>
+                <input type="text"
+                       id="productName"
+                       name="productName"
+                       maxlength="70"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="productLine">productLine</label>
+                <input type="text"
+                       id="productLine"
+                       name="productLine"
+                       maxlength="50"
+                       readonly
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="productScale">productScale</label>
+                <input type="text"
+                       id="productScale"
+                       name="productScale"
+                       maxlength="10"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="productVendor">productVendor</label>
+                <input type="text"
+                       id="productVendor"
+                       name="productVendor"
+                       maxlength="50"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="buyPrice">buyPrice</label>
+                <input type="number"
+                       id="buyPrice"
+                       name="buyPrice"
+                       step="0.01"
+                       min="0"
+                       max="99999999.99"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="msrp">MSRP</label>
+                <input type="number"
+                       id="msrp"
+                       name="msrp"
+                       step="0.01"
+                       min="0"
+                       max="99999999.99"
+                       required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="productDescription">
+                    productDescription
+                </label>
+
+                <textarea id="productDescription"
+                          name="productDescription"
+                          rows="4"
+                          required></textarea>
+            </div>
+
+        </div>
+
+        <div id="formMessage" class="form-message"></div>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="secondary-btn"
+                    onclick="closeForm()">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    id="saveBtn"
+                    class="primary-btn">
+                Save Product
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- View Product Popup -->
+
+<dialog id="detailsModal">
+
+    <div class="modal-header">
+
+        <h2>Product Details</h2>
+
+        <button type="button"
+                class="close-btn"
+                onclick="closeDetails()">
+            &times;
+        </button>
+
+    </div>
+
+    <div id="detailsContent" class="details-grid"></div>
+
+    <div class="modal-actions">
+
+        <button type="button"
+                class="secondary-btn"
+                onclick="closeDetails()">
+            Close
+        </button>
+
+        <button type="button"
+                class="primary-btn"
+                onclick="editFromDetails()">
+            Edit Product
+        </button>
+
+    </div>
+
+</dialog>
+
 </body>
 </html>

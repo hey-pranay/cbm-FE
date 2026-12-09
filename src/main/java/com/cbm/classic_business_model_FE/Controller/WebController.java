@@ -4,7 +4,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-
 public class WebController {
 
     @GetMapping("/")
@@ -22,11 +21,6 @@ public class WebController {
 //        return "employees/list";
 //    }
 
-    @GetMapping("/customers/list")
-    public String customers() {
-        return "customers/list";
-    }
-
     @GetMapping("/product-lines/list")
     public String productLines() {
         return "product-lines/list";
@@ -36,5 +30,4 @@ public class WebController {
     public String orders() {
         return "orders/list";
     }
-
 }

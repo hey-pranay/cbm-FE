@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment History | Classic Business Model</title>
+    <link rel="stylesheet" th:href="@{/css/customer.css}">
+</head>
+
+<body>
+
+<header class="customer-topbar">
+    <div class="wrap">
+        <a class="brand" th:href="@{/}">
+            Classic Business Model
+        </a>
+        <span>Customer Management</span>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <nav class="breadcrumb">
+        <a th:href="@{/}">Home</a>
+        /
+        <a th:href="@{/customers/list}">Customers</a>
+        / Payment History
+    </nav>
+
+    <section class="page-header">
+
+        <div>
+            <span class="section-kicker">CUSTOMER PAYMENTS</span>
+
+            <h1>Payment History</h1>
+
+            <p th:text="${'Payment records for ' + customer.customerName()}">
+            </p>
+        </div>
+
+        <div class="actions">
+
+            <a class="btn-view"
+               th:href="@{/customers/list}">
+                Back to Customers
+            </a>
+
+            <a class="btn-primary"
+               th:href="@{/customers/{id}/view(id=${customer.customerNumber()})}">
+                View Customer
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="payment-summary">
+
+        <div class="summary-card">
+            <span>Customer Name</span>
+
+            <strong th:text="${customer.customerName()}">
+            </strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Customer Number</span>
+
+            <strong th:text="${customer.customerNumber()}">
+            </strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Total Payments</span>
+
+            <strong th:text="${totalPayments}">
+                0
+            </strong>
+        </div>
+
+        <div class="summary-card">
+            <span>Total Payment Amount</span>
+
+            <strong class="payment-total"
+                    th:text="${#numbers.formatDecimal(totalAmount, 1, 'COMMA', 2, 'POINT')}">
+                0.00
+            </strong>
+        </div>
+
+    </section>
+
+    <section class="table-card">
+
+        <div class="table-header">
+
+            <div>
+                <h2>Payment Records</h2>
+
+                <span th:text="${totalPayments + ' payments'}">
+                    0 payments
+                </span>
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="payment-table">
+
+                <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Check Number</th>
+                    <th>Payment Date</th>
+                    <th class="amount-column">Amount</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="payment, stat : ${payments}">
+
+                    <td th:text="${stat.count}">
+                    </td>
+
+                    <td class="customer-name"
+                        th:text="${payment.checkNumber()}">
+                    </td>
+
+                    <td th:text="${#temporals.format(payment.paymentDate(), 'dd MMM yyyy')}">
+                    </td>
+
+                    <td class="payment-amount amount-column"
+                        th:text="${#numbers.formatDecimal(payment.amount(), 1, 'COMMA', 2, 'POINT')}">
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(payments)}">
+
+                    <td colspan="4" class="empty-message">
+                        No payment records found for this customer.
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+                <tfoot th:if="${!#lists.isEmpty(payments)}">
+
+                <tr class="payment-total-row">
+
+                    <td colspan="3">
+                        Total Payment Amount
+                    </td>
+
+                    <td class="amount-column"
+                        th:text="${#numbers.formatDecimal(totalAmount, 1, 'COMMA', 2, 'POINT')}">
+                    </td>
+
+                </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+        <div class="table-footer">
+
+            <span th:text="${'Showing ' + totalPayments + ' payment records'}">
+            </span>
+
+            <span>Read-only payment history</span>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Classic Business Model | Customer Management
+    </footer>
+
+</main>
+
+</body>
+</html>
